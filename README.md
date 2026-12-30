@@ -1,0 +1,64 @@
+# Dark History Mysteries — production repo
+
+Public workspace for **@dark-history-mysteries** (history / unsolved mysteries / horror).
+English-first packaging, English captions on every video, separate Hindi/Hinglish audio.
+Upload rhythm: **Mon · Wed · Fri** (US timing).
+
+> Public repo on purpose: GitHub-hosted standard runners are **free and unmetered** here,
+> so voice tests and future renders run in GitHub Actions instead of the phone.
+
+## What is in here
+
+```
+.github/workflows/voice-tests.yml   Actions job: Kokoro v1.0 voice tests (hi / hinglish / en)
+voice/voice_test.py                 test script (4 Hindi voices × hi + hinglish, 2 English refs)
+voice/texts/                        same hook text in hi, hinglish and en
+projects/beast-gevaudan/            Ep. topic #3 — The Beast Behind 100+ Attacks in France
+  scripts/                          approved EN + HI (Hinglish) scripts, VO copy, fact-check
+  captions/                         hand-built SRT drafts (EN 186 cues, HI 196 cues)
+  seo/                              description, chapters, tags, hashtags, pinned comment
+  titles/                           chosen title + title options
+  shorts/                           5 Shorts plan (first 2 are the launch Shorts)
+  thumbnails/                       A/B thumbnails 1280×720 + concept doc
+  doctor/                           Video Doctor diagnosis from first-5-day Studio data
+  ideas/                            trend slate (Studio top searches) + US upload plan
+```
+
+## Engine — how the DHM videos are made
+
+| Stage | Engine |
+|---|---|
+| Animation | Custom Python + **Skia** (`skia-python`) frame renderer — 1920×1080 @ 24 fps, code-drawn "collage + line art" toon rig (same engine as the Devil's Bible and Malskat fresco videos) |
+| Voice | **Kokoro v1.0 ONNX** (`kokoro-onnx`) — narrator `am_liam`, alt `am_puck`; exp. narration via `expressive_narration.py` |
+| Music / SFX | Synthesised in Python (`music.py` / `score.py`), mixed in Python (voice + ducked bed + SFX) |
+| Master | **ffmpeg** — H.264 High / CRF 18 / yuv420p / AAC 192k, loudness −14 LUFS, TP ≤ −1 dBTP |
+| Thumbnails | ffmpeg (drawtext + overlay) over public-domain Wikimedia Commons engravings |
+| CI | GitHub Actions (this repo) — free standard runners on public repos |
+
+The old In This Town pipeline (three.js + headless Chrome WebGL, rendered on Actions) is a
+different project and lives in its own repo.
+
+## Voice tests
+
+`voice-tests.yml` runs on every push that touches `voice/` (or manually via **Actions → Run workflow**).
+
+```bash
+gh workflow run voice-tests.yml -R aleenz1102/dark-history-mysteries
+gh run list -R aleenz1102/dark-history-mysteries -L 3
+gh run download <run-id> -R aleenz1102/dark-history-mysteries -D /sdcard/Download/Antigem/projects/dhm-beast-voice-tests
+```
+
+Artifacts: `voice-tests` → `hi_<voice>.wav`, `hinglish_<voice>.wav`, `en_<voice>.wav`, `report.txt`.
+
+Hindi voices in Kokoro v1.0: `hf_alpha`, `hf_beta` (female) · `hm_omega`, `hm_psi` (male).
+
+## Launch schedule — Beast of Gévaudan
+
+| Slot | US time | IST | Item |
+|---|---|---|---|
+| Mon | 12:00 PM ET | 10:30 PM | Long video — "The Beast Behind 100+ Attacks in France" (thumb A vs B A/B) |
+| Wed | 11:00 AM ET | 9:30 PM | Short 1 — "Beast of Gévaudan: Not a Wolf" |
+| Fri | 11:00 AM ET | 9:30 PM | Short 2 — "The Beast of Gévaudan Fooled the King's Hunter" |
+
+Remaining before upload: VO record (EN + Hindi/Hinglish), re-time SRTs to the real VO,
+lock chapters, then schedule in YouTube Studio.
