@@ -1,0 +1,14 @@
+Beast VO — voice=am_onyx lang=en-us speed=0.78
+sections=10 words=1563 speech=614.96s total=620.91s (10:21) peak=0.950 rms=0.0548
+
+n   start    end      dur     words  section
+01    0:00    0:26   25.94s    69  Hook
+02    0:27    0:50   22.76s    57  Promise
+03    0:50    2:04   73.72s   178  The Land of Wolves
+04    2:04    3:17   72.95s   202  What Witnesses Saw
+05    3:18    4:31   73.16s   187  The Panic
+06    4:32    5:53   81.82s   204  The King's Hunter
+07    5:54    7:20   86.20s   213  The Last Shot
+08    7:21    9:02  101.74s   260  The Theories
+09    9:03   10:02   59.07s   142  Payoff
+10   10:03   10:20   17.60s    51  CTA + next-video tease

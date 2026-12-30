@@ -60,5 +60,11 @@ Hindi voices in Kokoro v1.0: `hf_alpha`, `hf_beta` (female) · `hm_omega`, `hm_p
 | Wed | 11:00 AM ET | 9:30 PM | Short 1 — "Beast of Gévaudan: Not a Wolf" |
 | Fri | 11:00 AM ET | 9:30 PM | Short 2 — "The Beast of Gévaudan Fooled the King's Hunter" |
 
-Remaining before upload: VO record (EN + Hindi/Hinglish), re-time SRTs to the real VO,
-lock chapters, then schedule in YouTube Studio.
+**Status (30 Dec):**
+- ✅ EN VO generated — `am_onyx`, speed 0.78, **10:21** (620.9 s), peak −0.45 dBFS, 10 sections
+  (`projects/beast-gevaudan/vo/en_am_onyx/` has report + chapters). WAV on phone:
+  `/sdcard/Download/Antigem/projects/beast-gevaudan-vo/am_onyx_speed078/beast-vo-am_onyx/`.
+- ✅ Chapters locked + EN SRT re-timed to the real VO section boundaries (186 cues, 0:00→10:20)
+- ✅ Shorts 1 & 2 cut timings locked to the VO (26 s and ~29.5 s)
+- ⏳ Hindi/Hinglish VO (final 2 voices from `voice/RESULTS.md`) → then HI SRT re-time
+- ⏳ Final render + schedule in YouTube Studio

@@ -8,15 +8,15 @@ This video separates the documented history from the legend. What did witnesses 
 
 Chapters:
 0:00 The attacks begin
-0:35 What this video covers
-1:05 The Land of Wolves
-2:25 What witnesses saw
-4:05 The panic spreads
-5:35 The King's Hunter
-7:05 The last shot (1767)
-8:25 The four theories
-10:20 What we actually know
-11:05 Your verdict
+0:27 What this video covers
+0:50 The Land of Wolves
+2:04 What witnesses saw
+3:18 The panic spreads
+4:32 The King's Hunter
+5:54 The last shot (1767)
+7:21 The four theories
+9:03 What we actually know
+10:03 Your verdict
 
 Sources & further reading:
 • Wikipedia — Beast of Gévaudan: https://en.wikipedia.org/wiki/Beast_of_G%C3%A9vaudan
@@ -44,19 +44,22 @@ beast of gevaudan, beast of gevaudan explained, la bete du gevaudan, beast of ge
 Comment WOLF if you think it was a wolf or wolf-dog, or STRANGER if you think it was something else. 👀
 ```
 
-## 5) Chapters (script timing)
+## 5) Chapters (LOCKED to am_onyx VO — speed 0.78, total 10:21)
 | Time | Chapter |
 |---|---|
 | 0:00 | The attacks begin |
-| 0:35 | What this video covers |
-| 1:05 | The Land of Wolves |
-| 2:25 | What witnesses saw |
-| 4:05 | The panic spreads |
-| 5:35 | The King's Hunter |
-| 7:05 | The last shot (1767) |
-| 8:25 | The four theories |
-| 10:20 | What we actually know |
-| 11:05 | Your verdict |
+| 0:27 | What this video covers |
+| 0:50 | The Land of Wolves |
+| 2:04 | What witnesses saw |
+| 3:18 | The panic spreads |
+| 4:32 | The King's Hunter |
+| 5:54 | The last shot (1767) |
+| 7:21 | The four theories |
+| 9:03 | What we actually know |
+| 10:03 | Your verdict |
+
+_VO: `am_onyx`, speed 0.78, 10:20.9 (620.9 s) — chapter times = actual section start times from `chapters.json`._
+_Note: description ke chapter list aur YouTube Studio ke "Chapters" (pehla 0:00, sabhi ≥10 s apart) dono me yahi 10 lines daalein._
 
 ## 6) Titles / metadata notes
 - Primary title: **The Beast Behind 100+ Attacks in France** (39 chars)

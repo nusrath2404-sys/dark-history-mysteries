@@ -1,856 +1,855 @@
 1
-00:00:00,000 --> 00:00:04,086
+00:00:00,250 --> 00:00:03,278
 In 1764, a remote region
 in southern France
 
 2
-00:00:04,086 --> 00:00:08,480
+00:00:03,278 --> 00:00:06,535
 was stalked by something
 nobody could identify.
 
 3
-00:00:08,480 --> 00:00:10,793
+00:00:06,535 --> 00:00:08,249
 It killed shepherds.
 
 4
-00:00:10,793 --> 00:00:13,029
+00:00:08,249 --> 00:00:09,906
 It killed children.
 
 5
-00:00:13,029 --> 00:00:16,112
+00:00:09,906 --> 00:00:12,192
 It attacked in broad daylight.
 
 6
-00:00:16,112 --> 00:00:22,048
+00:00:12,192 --> 00:00:16,591
 By the time it was over, it had
 struck more than one hundred times.
 
 7
-00:00:22,048 --> 00:00:27,291
+00:00:16,591 --> 00:00:20,476
 This is the true story of the
 Beast of Gévaudan — and why,
 
 8
-00:00:27,291 --> 00:00:31,454
+00:00:20,476 --> 00:00:23,562
 more than two hundred
 and fifty years later,
 
 9
-00:00:31,454 --> 00:00:35,000
+00:00:23,562 --> 00:00:26,190
 nobody can say for sure what it was.
 
 10
-00:00:35,000 --> 00:00:41,423
+00:00:26,740 --> 00:00:31,613
 Over the next few minutes, you will
 hear what witnesses actually saw,
 
 11
-00:00:41,423 --> 00:00:45,081
+00:00:31,613 --> 00:00:34,388
 what King Louis XV sent to stop it,
 
 12
-00:00:45,081 --> 00:00:51,992
+00:00:34,388 --> 00:00:39,631
 what hunters finally killed, and the
 theories that still divide historians.
 
 13
-00:00:51,992 --> 00:00:57,927
+00:00:39,631 --> 00:00:44,134
 Stay to the end, because the
 strangest part is not the attacks.
 
 14
-00:00:57,927 --> 00:01:05,000
+00:00:44,134 --> 00:00:49,500
 It is what happened after the King's
 best hunter said the problem was solved.
 
 15
-00:01:05,000 --> 00:01:07,885
+00:00:50,050 --> 00:00:52,709
 The story takes place in Gévaudan,
 
 16
-00:01:07,885 --> 00:01:12,279
+00:00:52,709 --> 00:00:56,757
 an old province in the mountains
 of south-central France.
 
 17
-00:01:12,279 --> 00:01:15,820
+00:00:56,757 --> 00:01:00,020
 Today it is mostly the
 department of Lozère.
 
 18
-00:01:15,820 --> 00:01:18,836
+00:01:00,020 --> 00:01:02,800
 In 1764, it was a hard, quiet place.
 
 19
-00:01:18,836 --> 00:01:20,148
+00:01:02,800 --> 00:01:04,008
 Poor soil.
 
 20
-00:01:20,148 --> 00:01:21,656
+00:01:04,008 --> 00:01:05,398
 Long winters.
 
 21
-00:01:21,656 --> 00:01:23,951
+00:01:05,398 --> 00:01:07,513
 Small villages far apart.
 
 22
-00:01:23,951 --> 00:01:27,361
+00:01:07,513 --> 00:01:10,655
 In winter, snow closed the mountain paths,
 
 23
-00:01:27,361 --> 00:01:31,164
+00:01:10,655 --> 00:01:14,160
 and news could take days
 to reach the next town.
 
 24
-00:01:31,164 --> 00:01:33,984
+00:01:14,160 --> 00:01:16,758
 Families raised sheep and cattle,
 
 25
-00:01:33,984 --> 00:01:38,246
+00:01:16,758 --> 00:01:20,686
 and children often took the
 animals out to graze alone.
 
 26
-00:01:38,246 --> 00:01:40,934
+00:01:20,686 --> 00:01:23,164
 Wolves were part of life there.
 
 27
-00:01:40,934 --> 00:01:42,836
+00:01:23,164 --> 00:01:24,916
 Everyone knew them.
 
 28
-00:01:42,836 --> 00:01:45,328
+00:01:24,916 --> 00:01:27,212
 A normal wolf avoids people.
 
 29
-00:01:45,328 --> 00:01:47,295
+00:01:27,212 --> 00:01:29,025
 This animal did not.
 
 30
-00:01:47,295 --> 00:01:49,328
+00:01:29,025 --> 00:01:30,898
 In early summer 1764,
 
 31
-00:01:49,328 --> 00:01:54,705
+00:01:30,898 --> 00:01:35,853
 a young woman tending cattle in the
 forest near Langogne saw a creature,
 
 32
-00:01:54,705 --> 00:01:58,967
+00:01:35,853 --> 00:01:39,781
 in her words, like a wolf,
 yet not a wolf, come at her.
 
 33
-00:01:58,967 --> 00:02:02,180
+00:01:39,781 --> 00:01:42,742
 Her bulls charged it and drove it away.
 
 34
-00:02:02,180 --> 00:02:05,656
+00:01:42,742 --> 00:01:45,944
 A few days later, on
 the thirtieth of June,
 
 35
-00:02:05,656 --> 00:02:11,164
+00:01:45,944 --> 00:01:51,020
 fourteen-year-old Jeanne Boulet was
 killed near the village of Les Hubacs.
 
 36
-00:02:11,164 --> 00:02:15,820
+00:01:51,020 --> 00:01:55,310
 Her burial record says she was
 killed by the ferocious beast.
 
 37
-00:02:15,820 --> 00:02:21,852
+00:01:55,310 --> 00:02:00,870
 Some historians think she was simply the
 first victim who was officially recorded.
 
 38
-00:02:21,852 --> 00:02:25,000
+00:02:00,870 --> 00:02:03,770
 There may have been others before her.
 
 39
-00:02:25,000 --> 00:02:27,617
+00:02:04,320 --> 00:02:06,229
 So what was this thing?
 
 40
-00:02:27,617 --> 00:02:31,899
+00:02:06,229 --> 00:02:09,353
 The descriptions were
 remarkably consistent,
 
 41
-00:02:31,899 --> 00:02:36,182
+00:02:09,353 --> 00:02:12,477
 and that is what makes
 this case so strange.
 
 42
-00:02:36,182 --> 00:02:41,098
+00:02:12,477 --> 00:02:16,064
 Witnesses said it was far
 bigger than a normal wolf.
 
 43
-00:02:41,098 --> 00:02:45,460
+00:02:16,064 --> 00:02:19,246
 Some said it was the
 size of a calf or a cow.
 
 44
-00:02:45,460 --> 00:02:50,694
+00:02:19,246 --> 00:02:23,064
 Its coat was reddish brown,
 or tawny, with dark streaks.
 
 45
-00:02:50,694 --> 00:02:54,025
+00:02:23,064 --> 00:02:25,493
 A dark stripe ran down its back.
 
 46
-00:02:54,025 --> 00:02:59,417
+00:02:25,493 --> 00:02:29,427
 Its tail was longer than a
 wolf's, and it ended in a tuft.
 
 47
-00:02:59,417 --> 00:03:05,682
+00:02:29,427 --> 00:02:33,998
 They described powerful jaws, claws,
 and a speed that felt unnatural,
 
 48
-00:03:05,682 --> 00:03:10,440
+00:02:33,998 --> 00:02:37,469
 as if it could bound or
 almost fly across a field.
 
 49
-00:03:10,440 --> 00:03:13,136
+00:02:37,469 --> 00:02:39,436
 It attacked in daylight.
 
 50
-00:03:13,136 --> 00:03:16,705
+00:02:39,436 --> 00:02:42,039
 It did not run when people shouted.
 
 51
-00:03:16,705 --> 00:03:20,194
+00:02:42,039 --> 00:02:44,584
 And it did not just hunt for food.
 
 52
-00:03:20,194 --> 00:03:25,032
+00:02:44,584 --> 00:02:48,113
 Many victims were bitten
 in the throat or the head,
 
 53
-00:03:25,032 --> 00:03:28,759
+00:02:48,113 --> 00:02:50,832
 and parts of their bodies were eaten.
 
 54
-00:03:28,759 --> 00:03:31,217
+00:02:50,832 --> 00:02:52,626
 Some people survived.
 
 55
-00:03:31,217 --> 00:03:35,738
+00:02:52,626 --> 00:02:55,923
 One of the most famous
 was Marie-Jeanne Vallet,
 
 56
-00:03:35,738 --> 00:03:40,020
+00:02:55,923 --> 00:02:59,047
 a young woman who worked
 as a cattle herder.
 
 57
-00:03:40,020 --> 00:03:45,809
+00:02:59,047 --> 00:03:03,270
 In August 1765, she was guarding
 cattle when the beast charged.
 
 58
-00:03:45,809 --> 00:03:50,408
+00:03:03,270 --> 00:03:06,625
 She drove her spear into
 its chest, and it fled.
 
 59
-00:03:50,408 --> 00:03:54,453
+00:03:06,625 --> 00:03:09,576
 She became known as the Maid of Gévaudan.
 
 60
-00:03:54,453 --> 00:04:00,638
+00:03:09,576 --> 00:03:14,088
 Later, she was one of the witnesses
 who looked at the body of a dead
 
 61
-00:04:00,638 --> 00:04:05,000
+00:03:14,088 --> 00:03:17,270
 wolf and said she
 recognized it by its scars.
 
 62
-00:04:05,000 --> 00:04:06,973
+00:03:17,820 --> 00:03:19,424
 The attacks spread.
 
 63
-00:04:06,973 --> 00:04:10,986
+00:03:19,424 --> 00:03:22,686
 Over three years, the
 beast struck across an area
 
 64
-00:04:10,986 --> 00:04:14,864
+00:03:22,686 --> 00:03:25,838
 roughly ninety kilometres
 by eighty kilometres.
 
 65
-00:04:14,864 --> 00:04:18,401
+00:03:25,838 --> 00:03:28,714
 That is about the size of a small country.
 
 66
-00:04:18,401 --> 00:04:24,252
+00:03:28,714 --> 00:03:33,469
 Most victims were women and children,
 often while they were working outside.
 
 67
-00:04:24,252 --> 00:04:27,653
+00:03:33,469 --> 00:03:36,234
 The attacks did not stay in one village.
 
 68
-00:04:27,653 --> 00:04:30,102
+00:03:36,234 --> 00:03:38,225
 They moved across the map.
 
 69
-00:04:30,102 --> 00:04:33,639
+00:03:38,225 --> 00:03:41,101
 That made the animal even harder to track.
 
 70
-00:04:33,639 --> 00:04:36,633
+00:03:41,101 --> 00:03:43,534
 The numbers are still argued over.
 
 71
-00:04:36,633 --> 00:04:40,646
+00:03:43,534 --> 00:03:46,796
 Some studies count more
 than two hundred attacks,
 
 72
-00:04:40,646 --> 00:04:44,660
+00:03:46,796 --> 00:03:50,059
 with between sixty and
 one hundred people killed.
 
 73
-00:04:44,660 --> 00:04:48,878
+00:03:50,059 --> 00:03:53,488
 Others say the death toll
 was more than one hundred.
 
 74
-00:04:48,878 --> 00:04:53,571
+00:03:53,488 --> 00:03:57,303
 Official records from the time
 show at least eighty deaths,
 
 75
-00:04:53,571 --> 00:04:58,537
+00:03:57,303 --> 00:04:01,340
 and historians agree that many
 attacks were never written down.
 
 76
-00:04:58,537 --> 00:05:02,279
+00:04:01,340 --> 00:04:04,381
 Panic changed daily life
 in the whole region.
 
 77
-00:05:02,279 --> 00:05:06,973
+00:04:04,381 --> 00:04:08,197
 Villages stopped letting children
 work in the fields alone.
 
 78
-00:05:06,973 --> 00:05:12,755
+00:04:08,197 --> 00:04:12,897
 Some families sent their children to
 stay with relatives in other villages.
 
 79
-00:05:12,755 --> 00:05:16,701
+00:04:12,897 --> 00:04:16,105
 Some farmers refused to
 go to the fields at all.
 
 80
-00:05:16,701 --> 00:05:18,741
+00:04:16,105 --> 00:04:17,764
 Men organized hunts.
 
 81
-00:05:18,741 --> 00:05:21,871
+00:04:17,764 --> 00:04:20,307
 Women and children walked in groups.
 
 82
-00:05:21,871 --> 00:05:26,973
+00:04:20,307 --> 00:04:24,455
 The church told people the beast
 was a punishment for their sins.
 
 83
-00:05:26,973 --> 00:05:29,694
+00:04:24,455 --> 00:04:26,667
 Every shadow became the beast.
 
 84
-00:05:29,694 --> 00:05:32,415
+00:04:26,667 --> 00:04:28,879
 Every sighting became a story.
 
 85
-00:05:32,415 --> 00:05:35,000
+00:04:28,879 --> 00:04:30,980
 And the story reached Paris.
 
 86
-00:05:35,000 --> 00:05:38,228
+00:04:31,530 --> 00:04:34,464
 King Louis XV took the attacks seriously.
 
 87
-00:05:38,228 --> 00:05:41,835
+00:04:34,464 --> 00:04:37,744
 This was not just frightened
 villagers anymore.
 
 88
-00:05:41,835 --> 00:05:44,367
+00:04:37,744 --> 00:04:40,046
 It was an insult to the crown.
 
 89
-00:05:44,367 --> 00:05:47,785
+00:04:40,046 --> 00:04:43,153
 First, soldiers and
 local hunters were sent.
 
 90
-00:05:47,785 --> 00:05:49,177
+00:04:43,153 --> 00:04:44,419
 They failed.
 
 91
-00:05:49,177 --> 00:05:54,810
+00:04:44,419 --> 00:04:49,540
 Then the King sent professional wolf
 hunters, a father and son named d'Enneval.
 
 92
-00:05:54,810 --> 00:05:56,456
+00:04:49,540 --> 00:04:51,036
 They failed too.
 
 93
-00:05:56,456 --> 00:06:00,633
+00:04:51,036 --> 00:04:54,833
 Finally, in June 1765, the
 King sent his own gun-bearer,
 
 94
-00:06:00,633 --> 00:06:04,241
+00:04:54,833 --> 00:04:58,113
 François Antoine, an
 officer of the royal hunt.
 
 95
-00:06:04,241 --> 00:06:08,671
+00:04:58,113 --> 00:05:02,141
 He was known as one of the best
 wolf hunters in the kingdom.
 
 96
-00:06:08,671 --> 00:06:12,658
+00:05:02,141 --> 00:05:05,766
 He arrived with soldiers,
 hunters and trained hounds,
 
 97
-00:06:12,658 --> 00:06:16,519
+00:05:05,766 --> 00:05:09,275
 and he treated the search
 like a military campaign.
 
 98
-00:06:16,519 --> 00:06:21,899
+00:05:09,275 --> 00:05:14,166
 On the twentieth of September 1765, in
 the forest near the Abbey of Chazes,
 
 99
-00:06:21,899 --> 00:06:24,367
+00:05:14,166 --> 00:05:16,410
 he cornered a huge grey wolf.
 
 100
-00:06:24,367 --> 00:06:25,570
+00:05:16,410 --> 00:05:17,503
 He fired.
 
 101
-00:06:25,570 --> 00:06:28,987
+00:05:17,503 --> 00:05:20,610
 The wolf fell, got back
 up, and came at him.
 
 102
-00:06:28,987 --> 00:06:31,329
+00:05:20,610 --> 00:05:22,739
 Another hunter finished it.
 
 103
-00:06:31,329 --> 00:06:36,392
+00:05:22,739 --> 00:05:27,343
 The animal was enormous for a wolf:
 about one point seven metres long,
 
 104
-00:06:36,392 --> 00:06:40,253
+00:05:27,343 --> 00:05:30,852
 sixty kilograms, and far
 taller than a normal wolf.
 
 105
-00:06:40,253 --> 00:06:45,633
+00:05:30,852 --> 00:05:35,743
 Survivors, including Marie-Jeanne
 Vallet, were brought to look at the body.
 
 106
-00:06:45,633 --> 00:06:48,291
+00:05:35,743 --> 00:05:38,160
 They identified it as the beast.
 
 107
-00:06:48,291 --> 00:06:52,975
+00:05:38,160 --> 00:05:42,418
 The wolf was taken to the King,
 stuffed, and displayed at court.
 
 108
-00:06:52,975 --> 00:06:55,063
+00:05:42,418 --> 00:05:44,316
 Antoine was celebrated.
 
 109
-00:06:55,063 --> 00:06:57,532
+00:05:44,316 --> 00:05:46,560
 Poems were written about him.
 
 110
-00:06:57,532 --> 00:07:01,646
+00:05:46,560 --> 00:05:50,300
 The people of Gévaudan believed
 the nightmare was over.
 
 111
-00:07:01,646 --> 00:07:02,975
+00:05:50,300 --> 00:05:51,509
 It was not.
 
 112
-00:07:02,975 --> 00:07:05,000
+00:05:51,509 --> 00:05:53,350
 The attacks continued.
 
 113
-00:07:05,000 --> 00:07:08,834
+00:05:53,900 --> 00:05:58,031
 Almost two years later, the
 killings were still going on.
 
 114
-00:07:08,834 --> 00:07:13,927
+00:05:58,031 --> 00:06:03,519
 On the seventeenth of June 1767, a young
 woman named Jeanne Bastide was killed.
 
 115
-00:07:13,927 --> 00:07:17,647
+00:06:03,519 --> 00:06:07,527
 Two days later, a local
 nobleman, the Marquis d'Apcher,
 
 116
-00:07:17,647 --> 00:07:20,966
+00:06:07,527 --> 00:06:11,103
 led one last hunt on the
 slopes of Mont Mouchet.
 
 117
-00:07:20,966 --> 00:07:25,715
+00:06:11,103 --> 00:06:16,221
 Among the hunters was a local man in
 his late fifties named Jean Chastel.
 
 118
-00:07:25,715 --> 00:07:29,721
+00:06:16,221 --> 00:06:20,537
 He was an experienced hunter
 and, according to some reports,
 
 119
-00:07:29,721 --> 00:07:32,754
+00:06:20,537 --> 00:06:23,805
 he had clashed with
 the authorities before.
 
 120
-00:07:32,754 --> 00:07:37,675
+00:06:23,805 --> 00:06:29,108
 One story says the King's hunter even
 had him jailed during an earlier hunt.
 
 121
-00:07:37,675 --> 00:07:42,253
+00:06:29,108 --> 00:06:34,040
 On the nineteenth of June 1767,
 Chastel shot a large wolf-like animal.
 
 122
-00:07:42,253 --> 00:07:47,175
+00:06:34,040 --> 00:06:39,343
 It was carried to a nearby castle and
 examined by a surgeon named Boulanger.
 
 123
-00:07:47,175 --> 00:07:50,207
+00:06:39,343 --> 00:06:42,611
 His report, written
 down by a royal notary,
 
 124
-00:07:50,207 --> 00:07:54,957
+00:06:42,611 --> 00:06:47,729
 described an animal consistent with
 a large wolf, or possibly a wolf-dog.
 
 125
-00:07:54,957 --> 00:07:59,649
+00:06:47,729 --> 00:06:52,785
 The remains were already incomplete,
 so the doctor could not be certain.
 
 126
-00:07:59,649 --> 00:08:02,225
+00:06:52,785 --> 00:06:55,560
 But this time, the attacks stopped.
 
 127
-00:08:02,225 --> 00:08:06,459
+00:06:55,560 --> 00:07:00,122
 The legend says Chastel prayed
 to the Virgin Mary before firing,
 
 128
-00:08:06,459 --> 00:08:09,492
+00:07:00,122 --> 00:07:03,390
 using bullets made from
 melted holy medals.
 
 129
-00:08:09,492 --> 00:08:14,070
+00:07:03,390 --> 00:07:08,323
 That is a great story, but there is
 no evidence for it from the 1700s.
 
 130
-00:08:14,070 --> 00:08:17,961
+00:07:08,323 --> 00:07:12,516
 It was written down much later
 by a local abbot and turned
 
 131
-00:08:17,961 --> 00:08:21,166
+00:07:12,516 --> 00:07:15,969
 into literature by a
 twentieth-century writer.
 
 132
-00:08:21,166 --> 00:08:23,455
+00:07:15,969 --> 00:07:18,435
 The silver bullet is a legend.
 
 133
-00:08:23,455 --> 00:08:25,000
+00:07:18,435 --> 00:07:20,100
 The beast is not.
 
 134
-00:08:25,000 --> 00:08:26,634
+00:07:20,650 --> 00:07:22,096
 So what was it?
 
 135
-00:08:26,634 --> 00:08:29,184
+00:07:22,096 --> 00:07:24,352
 There are four main theories.
 
 136
-00:08:29,184 --> 00:08:32,453
+00:07:24,352 --> 00:07:27,244
 One: a giant wolf, or a wolf-dog hybrid.
 
 137
-00:08:32,453 --> 00:08:35,330
+00:07:27,244 --> 00:07:29,789
 Wolves were common in France then.
 
 138
-00:08:35,330 --> 00:08:38,533
+00:07:29,789 --> 00:07:32,623
 A wolf-dog can lose its fear of people,
 
 139
-00:08:38,533 --> 00:08:42,914
+00:07:32,623 --> 00:07:36,498
 and a very large one could
 match the size in the reports.
 
 140
-00:08:42,914 --> 00:08:46,575
+00:07:36,498 --> 00:07:39,737
 This fits the examination
 of Chastel's animal.
 
 141
-00:08:46,575 --> 00:08:48,928
+00:07:39,737 --> 00:07:41,819
 Two: more than one animal.
 
 142
-00:08:48,928 --> 00:08:54,093
+00:07:41,819 --> 00:07:46,389
 Some historians think a pack of
 wolves, or several different animals,
 
 143
-00:08:54,093 --> 00:08:56,316
+00:07:46,389 --> 00:07:48,355
 carried out the attacks.
 
 144
-00:08:56,316 --> 00:09:00,958
+00:07:48,355 --> 00:07:52,462
 That would explain why the
 attacks continued after the King's
 
 145
-00:09:00,958 --> 00:09:05,665
+00:07:52,462 --> 00:07:56,626
 hunter killed his wolf, and why
 descriptions sometimes differ.
 
 146
-00:09:05,665 --> 00:09:07,888
+00:07:56,626 --> 00:07:58,593
 Three: an exotic animal.
 
 147
-00:09:07,888 --> 00:09:12,987
+00:07:58,593 --> 00:08:03,104
 The striped coat and the tail tuft
 made some people suggest a hyena,
 
 148
-00:09:12,987 --> 00:09:17,499
+00:08:03,104 --> 00:08:07,095
 a lion, or another creature
 escaped from a travelling show.
 
 149
-00:09:17,499 --> 00:09:20,506
+00:08:07,095 --> 00:08:09,756
 It is a great theory for television,
 
 150
-00:09:20,506 --> 00:09:25,148
+00:08:09,756 --> 00:08:13,863
 but there is no solid record of
 such an animal in the region.
 
 151
-00:09:25,148 --> 00:09:27,436
+00:08:13,863 --> 00:08:15,887
 Four: the darkest theory.
 
 152
-00:09:27,436 --> 00:09:31,555
+00:08:15,887 --> 00:08:19,531
 Some people have suggested
 that a human was involved,
 
 153
-00:09:31,555 --> 00:09:35,020
+00:08:19,531 --> 00:08:22,596
 training an animal or
 even staging attacks.
 
 154
-00:09:35,020 --> 00:09:38,485
+00:08:22,596 --> 00:08:25,662
 Most serious historians
 do not accept this.
 
 155
-00:09:38,485 --> 00:09:40,839
+00:08:25,662 --> 00:08:27,744
 There is no real evidence,
 
 156
-00:09:40,839 --> 00:09:46,330
+00:08:27,744 --> 00:08:32,603
 and it is hard to see how one person
 could keep it secret for three years.
 
 157
-00:09:46,330 --> 00:09:50,253
+00:08:32,603 --> 00:08:36,073
 Today, most researchers
 lean toward a large canid,
 
 158
-00:09:50,253 --> 00:09:54,110
+00:08:36,073 --> 00:08:39,485
 meaning a wolf or a
 wolf-dog, or several of them.
 
 159
-00:09:54,110 --> 00:09:56,333
+00:08:39,485 --> 00:08:41,452
 But no one can prove it.
 
 160
-00:09:56,333 --> 00:09:59,079
+00:08:41,452 --> 00:08:43,881
 Why does this case still matter?
 
 161
-00:09:59,079 --> 00:10:02,544
+00:08:43,881 --> 00:08:46,947
 Because it is a rare
 mystery where priests,
 
 162
-00:10:02,544 --> 00:10:06,859
+00:08:46,947 --> 00:08:50,764
 mayors and royal officials
 all wrote down what they saw,
 
 163
-00:10:06,859 --> 00:10:09,736
+00:08:50,764 --> 00:08:53,309
 and the answer still escaped them.
 
 164
-00:10:09,736 --> 00:10:12,220
+00:08:53,309 --> 00:08:55,507
 The main evidence, the body,
 
 165
-00:10:12,220 --> 00:10:16,077
+00:08:55,507 --> 00:08:58,920
 was examined only after
 parts of it were missing,
 
 166
-00:10:16,077 --> 00:10:20,000
+00:08:58,920 --> 00:09:02,390
 and nothing survives today
 for modern DNA testing.
 
 167
-00:10:20,000 --> 00:10:22,045
+00:09:02,940 --> 00:09:05,625
 So here is what we actually know.
 
 168
-00:10:22,045 --> 00:10:25,708
+00:09:05,625 --> 00:09:10,433
 Between June 1764 and June 1767,
 a real animal, or several animals,
 
 169
-00:10:25,708 --> 00:10:28,990
+00:09:10,433 --> 00:09:14,742
 attacked men, women and children
 in a quiet part of France.
 
 170
-00:10:28,990 --> 00:10:30,037
+00:09:14,742 --> 00:09:16,115
 Dozens died.
 
 171
-00:10:30,037 --> 00:10:31,892
+00:09:16,115 --> 00:09:18,550
 Possibly more than a hundred.
 
 172
-00:10:31,892 --> 00:10:35,222
+00:09:18,550 --> 00:09:22,921
 The Crown spent enormous money
 and effort trying to stop it.
 
 173
-00:10:35,222 --> 00:10:39,027
+00:09:22,921 --> 00:09:27,917
 It stopped after a local hunter shot
 a large wolf-like animal in 1767.
 
 174
-00:10:39,027 --> 00:10:42,976
+00:09:27,917 --> 00:09:33,099
 Everything else, the size, the stripes,
 the big tail, the silver bullets,
 
 175
-00:10:42,976 --> 00:10:47,019
+00:09:33,099 --> 00:09:38,407
 the supernatural monster, sits somewhere
 between witness memory and legend.
 
 176
-00:10:47,019 --> 00:10:50,777
+00:09:38,407 --> 00:09:43,340
 The scariest part is not that the
 Beast of Gévaudan was supernatural.
 
 177
-00:10:50,777 --> 00:10:54,297
+00:09:43,340 --> 00:09:47,961
 It is that a real, physical thing
 hunted people for three years,
 
 178
-00:10:54,297 --> 00:10:56,866
+00:09:47,961 --> 00:09:51,332
 and we still cannot say
 exactly what it was.
 
 179
-00:10:56,866 --> 00:10:58,673
+00:09:51,332 --> 00:09:53,705
 For more than two centuries,
 
 180
-00:10:58,673 --> 00:11:01,956
+00:09:53,705 --> 00:09:58,014
 writers have turned this case
 into plays, novels and films.
 
 181
-00:11:01,956 --> 00:11:05,000
+00:09:58,014 --> 00:10:02,010
 That is why so many people
 think they know the answer.
 
 182
-00:11:05,000 --> 00:11:15,199
+00:10:02,560 --> 00:10:07,688
 If you had to bet, would you say it was
 a wolf, a pack, or something stranger?
 
 183
-00:11:15,199 --> 00:11:21,109
+00:10:07,688 --> 00:10:10,661
 Comment WOLF or STRANGER and tell me why.
 
 184
-00:11:21,109 --> 00:11:27,599
+00:10:10,661 --> 00:10:13,924
 And next time, we are
 heading to another place
 
 185
-00:11:27,599 --> 00:11:35,132
+00:10:13,924 --> 00:10:17,712
 where the official story and
 the evidence do not match.
 
 186
-00:11:35,132 --> 00:11:40,000
+00:10:17,712 --> 00:10:20,160
 Subscribe so you do not miss it.
-

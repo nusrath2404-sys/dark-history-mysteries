@@ -138,7 +138,7 @@ def main():
 
     report = []
     report.append(f"Beast VO — voice={a.voice} lang={a.lang} speed={a.speed}")
-    report.append(f"sections={len(sections)} words={sum(r['words'] for r in rows)} speech={speech:.2f}s total={total:.2f}s ({ts(total)}) peak={peak:.3f} rms={rms:.4f}")
+    report.append(f"sections={len(sections)} words={sum(r['words'] for r in rows)} speech={speech:.2f}s total={total:.2f}s ({ts(total)}) peak={peak:.3f} rms={rms:.4f} raw_peak={raw_peak:.3f} gain={gain:.3f}")
     report.append("")
     report.append("n   start    end      dur     words  section")
     for r in rows:
