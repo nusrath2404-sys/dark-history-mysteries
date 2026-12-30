@@ -93,14 +93,14 @@ def main():
     parts = [lead]
     cur = a.lead
     rows = []
+    clips = []
     for i, text in enumerate(sections, 1):
         t0 = time.time()
         samples, sr = k.create(text, voice=a.voice, speed=a.speed, lang=a.lang)
         samples = np.asarray(samples, dtype=np.float32)
+        clips.append(samples)
         dur = len(samples) / sr
         name = SECTION_NAMES[i - 1] if i - 1 < len(SECTION_NAMES) else f"Section {i}"
-        sec_file = os.path.join(sec_dir, f"s{i:02d}.wav")
-        write_wav(sec_file, samples, sr)
         rows.append({
             "n": i,
             "name": name,
@@ -121,12 +121,20 @@ def main():
             cur += a.tail
 
     full = np.concatenate(parts)
+    raw_peak = float(np.max(np.abs(full))) if len(full) else 0.0
+    gain = 1.0
+    if raw_peak > 0.95:  # Kokoro voices like am_onyx can exceed 0 dBFS -> scale whole VO
+        gain = 0.95 / raw_peak
+    full = full * gain
+    for i, samples in enumerate(clips, 1):
+        write_wav(os.path.join(sec_dir, f"s{i:02d}.wav"), samples * gain)
     full_path = os.path.join(a.outdir, f"{a.slug}_{a.voice}.wav")
     write_wav(full_path, full)
     total = len(full) / SR
     speech = sum(r["duration"] for r in rows)
     peak = float(np.max(np.abs(full))) if len(full) else 0.0
     rms = float(np.sqrt(np.mean(np.square(full)))) if len(full) else 0.0
+    print(f"raw_peak={raw_peak:.3f} gain={gain:.3f} -> peak={peak:.3f}", flush=True)
 
     report = []
     report.append(f"Beast VO — voice={a.voice} lang={a.lang} speed={a.speed}")
