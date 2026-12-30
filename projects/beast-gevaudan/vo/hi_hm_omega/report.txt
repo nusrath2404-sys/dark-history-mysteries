@@ -1,0 +1,14 @@
+Beast VO — voice=hm_omega lang=hi speed=1.05
+sections=10 words=1726 speech=605.35s total=611.30s (10:11) peak=0.950 rms=0.1079 raw_peak=1.139 gain=0.834
+
+n   start    end      dur     words  section
+01    0:00    0:30   29.97s    83  Hook
+02    0:31    0:52   20.74s    66  Promise
+03    0:52    2:05   72.49s   196  The Land of Wolves
+04    2:05    3:07   61.96s   194  What Witnesses Saw
+05    3:08    4:18   70.82s   211  The Panic
+06    4:19    5:40   80.64s   221  The King's Hunter
+07    5:40    7:05   85.04s   236  The Last Shot
+08    7:06    8:44   98.34s   287  The Theories
+09    8:45    9:50   65.62s   173  Payoff
+10    9:51   10:11   19.73s    59  CTA + next-video tease

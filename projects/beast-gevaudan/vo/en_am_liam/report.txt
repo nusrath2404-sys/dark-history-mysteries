@@ -1,0 +1,14 @@
+Beast VO — voice=am_liam lang=en-us speed=0.73
+sections=10 words=1563 speech=625.68s total=631.64s (10:32) peak=0.950 rms=0.0765 raw_peak=0.966 gain=0.984
+
+n   start    end      dur     words  section
+01    0:00    0:27   26.54s    69  Hook
+02    0:27    0:51   23.27s    57  Promise
+03    0:51    2:06   74.93s   178  The Land of Wolves
+04    2:07    3:21   74.38s   202  What Witnesses Saw
+05    3:22    4:37   75.72s   187  The Panic
+06    4:38    6:01   83.36s   204  The King's Hunter
+07    6:02    7:29   86.79s   213  The Last Shot
+08    7:29    9:13  103.49s   260  The Theories
+09    9:13   10:12   59.34s   142  Payoff
+10   10:13   10:31   17.86s    51  CTA + next-video tease

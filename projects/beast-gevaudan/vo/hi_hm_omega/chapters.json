@@ -1,0 +1,101 @@
+{
+  "voice": "hm_omega",
+  "lang": "hi",
+  "speed": 1.05,
+  "words": 1726,
+  "speech_seconds": 605.35,
+  "total_seconds": 611.3,
+  "file": "beast-gevaudan-hi_hm_omega.wav",
+  "sections": [
+    {
+      "n": 1,
+      "name": "Hook",
+      "file": "sections/s01.wav",
+      "words": 83,
+      "start": 0.25,
+      "end": 30.22,
+      "duration": 29.97
+    },
+    {
+      "n": 2,
+      "name": "Promise",
+      "file": "sections/s02.wav",
+      "words": 66,
+      "start": 30.77,
+      "end": 51.5,
+      "duration": 20.74
+    },
+    {
+      "n": 3,
+      "name": "The Land of Wolves",
+      "file": "sections/s03.wav",
+      "words": 196,
+      "start": 52.05,
+      "end": 124.54,
+      "duration": 72.49
+    },
+    {
+      "n": 4,
+      "name": "What Witnesses Saw",
+      "file": "sections/s04.wav",
+      "words": 194,
+      "start": 125.09,
+      "end": 187.05,
+      "duration": 61.96
+    },
+    {
+      "n": 5,
+      "name": "The Panic",
+      "file": "sections/s05.wav",
+      "words": 211,
+      "start": 187.6,
+      "end": 258.42,
+      "duration": 70.82
+    },
+    {
+      "n": 6,
+      "name": "The King's Hunter",
+      "file": "sections/s06.wav",
+      "words": 221,
+      "start": 258.97,
+      "end": 339.62,
+      "duration": 80.64
+    },
+    {
+      "n": 7,
+      "name": "The Last Shot",
+      "file": "sections/s07.wav",
+      "words": 236,
+      "start": 340.17,
+      "end": 425.2,
+      "duration": 85.04
+    },
+    {
+      "n": 8,
+      "name": "The Theories",
+      "file": "sections/s08.wav",
+      "words": 287,
+      "start": 425.75,
+      "end": 524.09,
+      "duration": 98.34
+    },
+    {
+      "n": 9,
+      "name": "Payoff",
+      "file": "sections/s09.wav",
+      "words": 173,
+      "start": 524.64,
+      "end": 590.27,
+      "duration": 65.62
+    },
+    {
+      "n": 10,
+      "name": "CTA + next-video tease",
+      "file": "sections/s10.wav",
+      "words": 59,
+      "start": 590.82,
+      "end": 610.55,
+      "duration": 19.73
+    }
+  ]
+}

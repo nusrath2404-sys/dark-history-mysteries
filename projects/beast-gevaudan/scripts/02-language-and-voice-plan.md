@@ -13,16 +13,17 @@
 - Delivery: if YouTube Studio offers **multi-language audio tracks** on the channel, add Hinglish as an audio track on the same video (keeps all views on one video). If not, upload the Hinglish version as a companion video (Hinglish title + same thumbnail art, different text line) on a separate day.
 - Do NOT make a third full audio (pure shudh Hindi) — 2 languages is enough for a 1-sub channel; extra versions split effort with no proven demand.
 
-## 2) Hindi voice tests — 3/4 test → final 2 voices
+## 2) FINAL voices (user decision, 30 Dec 2026) — "keep Liam and Omega"
 
-Kokoro v1.0 has exactly 4 Hindi voices: `hf_alpha`, `hf_beta` (female), `hm_omega`, `hm_psi` (male).
-We test all 4 on the same ~25 s hook (hi + hinglish) via GitHub Actions, then keep **2 final**:
+| Track | Voice | Speed | Target length | Status |
+|---|---|---|---|---|
+| English main | **`am_liam`** (Liam) | 0.73 | 10:32 | ✅ done (631.6 s, peak 0.950) |
+| Hindi / Hinglish | **`hm_omega`** (Omega, male) | 1.05 | 10:11 | ✅ done (611.3 s, peak 0.950) |
 
-- **Voice 1 — main long-form narrator** (male, deeper: `hm_omega` / `hm_psi` candidates)
-- **Voice 2 — Shorts / hook / second voice** (female `hf_alpha` / `hf_beta` or the other male, whichever pairs better)
-
-Pick after listening: pronunciation of "जेवोदाँ / फ्रांस्वा आंत्वान", even pacing, no robotic breaks.
-Test files land in `/sdcard/Download/Antigem/projects/dhm-beast-voice-tests/voice-tests/` (from Actions artifact `voice-tests`).
+- Tested all 4 Hindi voices (`hf_alpha`, `hf_beta`, `hm_omega`, `hm_psi`) + `am_liam` / `bm_george` on the Beast hook → files in `/sdcard/Download/Antigem/projects/dhm-beast-voice-tests/voice-tests/`.
+- `am_liam` @ 1.0 = ~217 wpm (4% faster than `am_onyx`); at 0.73 → ~10:20.
+- `hm_omega` @ 1.0 = ~160 wpm; Hindi script is 1736 words → at 1.05 → ~10:20.
+- Both VOs target the same ~10:21 length so the Hinglish audio fits the same 10:21 video (multi-language audio track) or a companion upload.
 
 ## 3) Engine — what makes the DHM videos
 
@@ -37,8 +38,9 @@ Test files land in `/sdcard/Download/Antigem/projects/dhm-beast-voice-tests/voic
 
 Local Antigem runtime (`~/.antigem-runtime/ubuntu`, Skia + Kokoro deps) is still missing on this phone — Actions is the workaround for voice tests; the final video render will need the runtime restored (or port the renderer to Actions).
 
-## 4) Next steps
-1. Listen to the voice tests → pick 2 final Hindi voices.
-2. Lock Hinglish script wording (existing HI script as base) + Roman Hinglish captions if separate upload.
-3. Generate English VO (`am_liam` or `bm_george`) + Hinglish VO with the chosen voice, re-time SRTs, lock chapters.
-4. Schedule: Mon 12:00 PM ET long · Wed 11:00 AM ET Short 1 · Fri 11:00 AM ET Short 2.
+## 4) Status + next steps
+- ✅ Final voices locked: EN `am_liam` @ 0.73 = **10:32** · HI/Hinglish `hm_omega` @ 1.05 = **10:11**
+- ✅ Both SRTs re-timed to real VO section boundaries; chapters locked (EN 10 chapters, HI 10 chapters)
+- ✅ Shorts 1 & 2 cuts locked to `am_liam` VO (0:00–0:26.9 and 5:38.0–6:06.2)
+- ⚠️ EN vs HI length difference: 10:32 vs 10:11 (~21 s). Same video ke multi-language audio track ke liye exact match chahiye to `hm_omega` @ ~1.015 (→ ~10:32) ya `am_liam` @ ~0.754 (→ ~10:11) par ek rerun.
+- ⏳ Visual render + schedule: Mon 12:00 PM ET long · Wed 11:00 AM ET Short 1 · Fri 11:00 AM ET Short 2.

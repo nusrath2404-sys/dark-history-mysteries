@@ -9,14 +9,14 @@ This video separates the documented history from the legend. What did witnesses 
 Chapters:
 0:00 The attacks begin
 0:27 What this video covers
-0:50 The Land of Wolves
-2:04 What witnesses saw
-3:18 The panic spreads
-4:32 The King's Hunter
-5:54 The last shot (1767)
-7:21 The four theories
-9:03 What we actually know
-10:03 Your verdict
+0:51 The Land of Wolves
+2:07 What witnesses saw
+3:22 The panic spreads
+4:38 The King's Hunter
+6:02 The last shot (1767)
+7:29 The four theories
+9:13 What we actually know
+10:13 Your verdict
 
 Sources & further reading:
 • Wikipedia — Beast of Gévaudan: https://en.wikipedia.org/wiki/Beast_of_G%C3%A9vaudan
@@ -44,22 +44,38 @@ beast of gevaudan, beast of gevaudan explained, la bete du gevaudan, beast of ge
 Comment WOLF if you think it was a wolf or wolf-dog, or STRANGER if you think it was something else. 👀
 ```
 
-## 5) Chapters (LOCKED to am_onyx VO — speed 0.78, total 10:21)
+## 5) Chapters — ENGLISH (LOCKED to `am_liam` VO, speed 0.73, total 10:32)
 | Time | Chapter |
 |---|---|
 | 0:00 | The attacks begin |
 | 0:27 | What this video covers |
-| 0:50 | The Land of Wolves |
-| 2:04 | What witnesses saw |
-| 3:18 | The panic spreads |
-| 4:32 | The King's Hunter |
-| 5:54 | The last shot (1767) |
-| 7:21 | The four theories |
-| 9:03 | What we actually know |
-| 10:03 | Your verdict |
+| 0:51 | The Land of Wolves |
+| 2:07 | What witnesses saw |
+| 3:22 | The panic spreads |
+| 4:38 | The King's Hunter |
+| 6:02 | The last shot (1767) |
+| 7:29 | The four theories |
+| 9:13 | What we actually know |
+| 10:13 | Your verdict |
 
-_VO: `am_onyx`, speed 0.78, 10:20.9 (620.9 s) — chapter times = actual section start times from `chapters.json`._
+_VO: `am_liam` (Liam), speed 0.73, 10:31.6 (631.6 s) — chapter times = actual section start times from `chapters.json`._
 _Note: description ke chapter list aur YouTube Studio ke "Chapters" (pehla 0:00, sabhi ≥10 s apart) dono me yahi 10 lines daalein._
+
+## 5b) Chapters — HINGLISH (LOCKED to `hm_omega` VO, speed 1.05, total 10:11)
+| Time | Chapter |
+|---|---|
+| 0:00 | हमले शुरू होते हैं |
+| 0:31 | वीडियो में क्या-क्या है |
+| 0:52 | जंगल, गाँव और भेड़िये |
+| 2:05 | गवाहों ने क्या देखा |
+| 3:08 | डर का राज |
+| 4:19 | राजा का शिकारी |
+| 5:40 | आख़िरी गोली (1767) |
+| 7:06 | चार थ्योरीज़ |
+| 8:45 | असल में हम क्या जानते हैं |
+| 9:51 | आपका जवाब |
+
+_VO: `hm_omega` (Omega), speed 1.05, 10:11.3 (611.3 s). `hi` audio track / Hinglish upload ke description me yahi use karein._
 
 ## 6) Titles / metadata notes
 - Primary title: **The Beast Behind 100+ Attacks in France** (39 chars)

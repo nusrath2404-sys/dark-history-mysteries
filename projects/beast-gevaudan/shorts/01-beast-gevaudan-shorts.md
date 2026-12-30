@@ -1,7 +1,7 @@
 # Shorts Cutter — The Beast Behind 100+ Attacks in France
 
 **Sach pehle:** Ye employee video asal mein nahi kaat-ta — exact section timestamps, hook line, caption aur on-screen text deta hai. Actual cutting CapCut / Premiere / VN / ffmpeg se hogi.
-**Timestamps:** EN VO ready hai — `am_onyx`, speed 0.78, total **10:21** (`chapters.json` / `beast-gevaudan-en.srt`). Short 1 aur Short 2 ke timings isi VO se lock kiye hain (sentence-level ±1–2 s ho sakta hai — cut se pehle 2 second preview dekh lein). HI VO aane par HI Shorts ke timings alag lock honge.
+**Timestamps:** FINAL EN VO = `am_liam`, speed 0.73, total **10:32** (`am_liam_speed073/chapters.json` / `beast-gevaudan-en.srt`). Short 1 aur Short 2 ke timings isi VO se lock kiye hain (sentence-level ±1–2 s ho sakta hai — cut se pehle preview dekh lein). Hinglish VO = `hm_omega`, speed 1.05, total **10:11** (`hm_omega_speed105/chapters.json` / `beast-gevaudan-hi.srt`) — Hinglish Shorts ke cuts HI timestamps se alag lock karenge.
 
 Channel plan: **2 supporting Shorts** per long video — best 2 neeche mark hain. Baaki 3 back-up ideas hain.
 
@@ -12,7 +12,7 @@ Channel plan: **2 supporting Shorts** per long video — best 2 neeche mark hain
 ---
 
 ## Short 1 ⭐ — "NOT A WOLF"
-- **Start–End (am_onyx VO, locked):** 0:00.0–0:26.2 (**25.9 s** — poora Hook, self-contained + loop ending; best 0:22–0:35 range me)
+- **Start–End (`am_liam` VO, locked):** 0:00.0–0:26.9 (**26.9 s** — poora Hook, self-contained + loop ending; best 0:22–0:35 range me)
 - **Hook line (first 2 s):** "1764, France. Something nobody could identify." (VO: "In 1764, a remote region in southern France was stalked by something nobody could identify.")
 - **Kyun chalega:** strongest hook + first official victim (Jeanne Boulet) — self-contained, end mein open question.
 - **On-screen text (first frame):** `NOT A WOLF` (3 words)
@@ -21,11 +21,11 @@ Channel plan: **2 supporting Shorts** per long video — best 2 neeche mark hain
   In 1764, something hunted the French countryside. Nobody could identify it. #BeastOfGevaudan #DarkHistory #Shorts #Mystery
   ```
 - **ffmpeg (source 16:9 ho toh):**
-  `ffmpeg -ss 00:00:00 -to 00:00:26.2 -i long.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920" -c:a copy short1.mp4`
+  `ffmpeg -ss 00:00:00 -to 00:00:26.9 -i long.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920" -c:a copy short1.mp4`
   (first-frame text `NOT A WOLF` + burned-in captions editor me; end frame par wahi text loop ke liye repeat kar sakte hain)
 
 ## Short 2 ⭐ — "THE KING'S HUNTER WAS WRONG"
-- **Start–End (am_onyx VO, locked):** 5:30.8–6:00.5 (**~29.5 s**, continuous cut) — "Survivors… identified it as the beast → wolf taken to the King, stuffed → Antoine was celebrated → the people believed the nightmare was over. It was not. The attacks continued. Almost two years later, the killings were still going on."
+- **Start–End (`am_liam` VO, locked):** 5:38.0–6:06.2 (**~28.2 s**, continuous cut) — "Survivors… identified it as the beast → wolf taken to the King, stuffed → Antoine was celebrated → the people believed the nightmare was over. It was not. The attacks continued. Almost two years later, the killings were still going on."
   - Hook on-screen text: `THE KING'S HUNTER WAS WRONG` (spoken audio `Survivors...` se shuru hota hai; text se context turant milta hai)
 - **Kyun chalega:** mid-video twist jo long video ki retention bhi support karta hai; "he was wrong" wala hook.
 - **On-screen text (first frame):** `HE WAS WRONG` (3 words)
@@ -34,7 +34,7 @@ Channel plan: **2 supporting Shorts** per long video — best 2 neeche mark hain
   The King sent his best hunter. He killed the beast. Then people kept dying. #BeastOfGevaudan #DarkHistory #Shorts #History
   ```
 - **ffmpeg:**
-  `ffmpeg -ss 00:05:30.8 -to 00:06:00.5 -i long.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920" -c:a copy short2.mp4`
+  `ffmpeg -ss 00:05:38.0 -to 00:06:06.2 -i long.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920" -c:a copy short2.mp4`
   (SRT-proportional timing hai — exact sentence start 1–2 s aage/peeche ho sakta hai; cut se pehle preview check karein. Vertical crop mein hunter/beast face center me rakhein.)
 
 ## Short 3 — "NO SILVER BULLETS"

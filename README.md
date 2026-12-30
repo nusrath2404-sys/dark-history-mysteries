@@ -60,11 +60,15 @@ Hindi voices in Kokoro v1.0: `hf_alpha`, `hf_beta` (female) · `hm_omega`, `hm_p
 | Wed | 11:00 AM ET | 9:30 PM | Short 1 — "Beast of Gévaudan: Not a Wolf" |
 | Fri | 11:00 AM ET | 9:30 PM | Short 2 — "The Beast of Gévaudan Fooled the King's Hunter" |
 
-**Status (30 Dec):**
-- ✅ EN VO generated — `am_onyx`, speed 0.78, **10:21** (620.9 s), peak −0.45 dBFS, 10 sections
-  (`projects/beast-gevaudan/vo/en_am_onyx/` has report + chapters). WAV on phone:
-  `/sdcard/Download/Antigem/projects/beast-gevaudan-vo/am_onyx_speed078/beast-vo-am_onyx/`.
-- ✅ Chapters locked + EN SRT re-timed to the real VO section boundaries (186 cues, 0:00→10:20)
-- ✅ Shorts 1 & 2 cut timings locked to the VO (26 s and ~29.5 s)
-- ⏳ Hindi/Hinglish VO (final 2 voices from `voice/RESULTS.md`) → then HI SRT re-time
-- ⏳ Final render + schedule in YouTube Studio
+**Status (30 Dec 2026):**
+- ✅ **FINAL voices (user picked): English = `am_liam` (Liam) · Hindi/Hinglish = `hm_omega` (Omega)**
+- ✅ EN VO — `am_liam`, speed 0.73, **10:32** (631.6 s), peak 0.950. `vo/en_am_liam/` (report + chapters).
+  WAV: `/sdcard/Download/Antigem/projects/beast-gevaudan-vo/am_liam_speed073/beast-vo-am_liam/`
+- ✅ HI/Hinglish VO — `hm_omega`, speed 1.05, **10:11** (611.3 s), peak 0.950. `vo/hi_hm_omega/`.
+  WAV: `/sdcard/Download/Antigem/projects/beast-gevaudan-vo/hm_omega_speed105/beast-vo-hm_omega/`
+- ✅ EN SRT locked to am_liam (186 cues, 0:00→10:31) · HI SRT locked to hm_omega (196 cues, 0:00→10:11)
+- ✅ EN chapters locked (0:00 · 0:27 · 0:51 · 2:07 · 3:22 · 4:38 · 6:02 · 7:29 · 9:13 · 10:13)
+  · HI chapters locked (0:00 · 0:31 · 0:52 · 2:05 · 3:08 · 4:19 · 5:40 · 7:06 · 8:45 · 9:51)
+- ✅ Shorts 1 & 2 cuts locked to am_liam VO: 0:00–0:26.9 (26.9 s) and 5:38.0–6:06.2 (~28.2 s)
+- ℹ️ Earlier alternate kept: `am_onyx` speed 0.78 → 10:21 (`vo/en_am_onyx/`)
+- ⏳ Final visual render (needs Skia runtime restored or port renderer to Actions) + schedule in Studio
