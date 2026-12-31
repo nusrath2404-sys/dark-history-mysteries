@@ -410,7 +410,8 @@ def shake_off(t, hits):
 #   11.42-13.28 cue 5 | 13.79-17.31 cue 6 | 17.88-20.93 cue 7
 #   21.14-24.06 cue 8 | 24.10-26.72 cue 9
 S1_CUTS = [4.45, 8.45, 10.10, 11.40, 13.70, 17.80, 24.10]
-S1_HITS = [(0.0, 10.0), (4.45, 10.0), (8.45, 16.0), (10.10, 14.0),
+# no hit at t=0: a hit at t=0 would offset frame 0 by dy=amp*0.6 and break the loop seam
+S1_HITS = [(4.45, 10.0), (8.45, 16.0), (10.10, 14.0),
            (11.40, 8.0), (13.70, 10.0), (17.80, 8.0)]
 S1_LOOP = 24.10          # hook card returns here; 24.10 -> 27.00 matches 0.00 -> 2.90
 
@@ -522,7 +523,8 @@ def draw_short1(cv, t):
 #   17.50-18.12 It was not. | 18.64-20.05 The attacks continued.
 #   20.95-24.08 Almost two years later, the killings were still going on.
 S2_CUTS = [4.10, 6.48, 10.35, 14.00, 17.45, 20.20]
-S2_HITS = [(0.0, 10.0), (4.10, 8.0), (6.48, 10.0), (10.35, 8.0), (14.00, 6.0),
+# no hit at t=0 (loop seam: frame 0 must equal the crossfaded last frame)
+S2_HITS = [(4.10, 8.0), (6.48, 10.0), (10.35, 8.0), (14.00, 6.0),
            (17.45, 16.0), (18.02, 12.0), (18.64, 8.0), (20.20, 10.0)]
 S2_XFADE = 0.32
 
