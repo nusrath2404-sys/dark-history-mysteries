@@ -32,6 +32,7 @@ BLOOD_LT = (220, 70, 50)
 GOLD = (229, 176, 84)
 GOLD_LT = (250, 216, 138)
 CREAM = (246, 238, 220)
+RUST = (176, 81, 47)
 PAPER = (240, 230, 202)
 PAPER_DK = (214, 198, 160)
 MUTED = (168, 156, 138)
@@ -148,8 +149,9 @@ def draw_photo(cv, name, cx, cy, w, h, rot=0.0, zoom=1.0, pan=(0.0, 0.0), focus=
     cv.clipPath(clip, skia.ClipOp.kIntersect, True)
     sc = max(w / iw, h / ih) * zoom
     dw, dh = iw * sc, ih * sc
-    dx = (w / 2 - focus[0] * dw) + pan[0]
-    dy = (h / 2 - focus[1] * dh) + pan[1]
+    # destination top-left relative to the panel centre so the focus point sits at the centre
+    dx = -focus[0] * dw + pan[0]
+    dy = -focus[1] * dh + pan[1]
     samp = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
     cv.drawImageRect(img, skia.Rect.MakeXYWH(0, 0, iw, ih),
                      skia.Rect.MakeXYWH(dx, dy, dw, dh), samp, None)
