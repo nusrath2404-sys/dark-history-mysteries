@@ -32,7 +32,8 @@ S4 = dict(ribbon=10.44, confetti=10.46, medal=10.50, imp=10.60)
 S5 = dict(sheet=12.00, imp=12.04, ribbon=12.06, quill=12.16)
 S6 = dict(ribbon=14.08, bell=14.20, ribbon2=14.38, confetti=14.10, imp=14.52,
           bubble_in=15.02, bubble_out=17.06)
-S7 = dict(not_=17.50, wrong=18.02, attacks=18.66)
+# slam lands right after the 17.45 page wipe clears (17.61) so the wipe never hides it
+S7 = dict(not_=17.64, wrong=18.10, attacks=18.68)
 EC = dict(loop=20.20)                        # loop hook: no one-shots
 
 # ---------------------------------------------------------------- camera
@@ -68,4 +69,4 @@ CAPTIONS = [
 ]
 
 # no shake at t=0 (loop seam) and none near the final frame
-SHAKES = [(4.10, 6), (6.48, 8), (10.35, 6), (14.00, 5), (17.45, 13), (18.02, 10), (18.66, 7), (20.20, 8)]
+SHAKES = [(4.10, 6), (6.48, 8), (10.35, 6), (14.00, 5), (17.64, 13), (18.10, 10), (18.68, 7), (20.20, 8)]
