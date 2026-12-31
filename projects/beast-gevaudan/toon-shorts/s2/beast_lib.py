@@ -396,7 +396,7 @@ def draw_royal(cv, x, y, s, t, flip=1, kind="lawyer", cape_col=ROYAL_PURPLE, cap
         circle(cv, fx + 4, -18, 3.2, INKC, 255, None)
     cv.restore()
     person(cv, x, y, s, t, kind=kind, flip=flip, hl=hl, hr=hr, look=look, mouth=mouth, brows=brows,
-           lean=lean, shadow=False, phase=phase, bob=bob, blush=blush)
+           lean=lean, shadow=False, phase=phase, bob=bob)
     # ermine collar across shoulders
     cv.save()
     cv.translate(x, y + math.sin(t * 2.3 + phase) * 4 * bob * s)
