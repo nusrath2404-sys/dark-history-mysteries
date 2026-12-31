@@ -1,4 +1,4 @@
-name: Beast Toon — Short 1 preview/full
+name: Beast Toon Short 1 preview/full
 
 on:
   workflow_dispatch:
@@ -29,29 +29,30 @@ jobs:
         if: ${{ inputs.preview == '1' }}
         run: |
           cd projects/beast-gevaudan/toon-shorts/s1
-          python render_promo.py --stills 0.5 2.5 5.2 7.0 9.0 10.7 12.3 15.2 18.8 21.8 25.4
+          python render_promo.py --stills 0.0 2.2 5.6 7.4 9.2 10.8 12.6 14.8 16.2 19.5 22.4 25.5
           python score_promo.py
           python mix_promo.py --voice vo/short1_vo.wav --target -16.3 --tp 0.70
           python - <<'PY'
-import glob
-from PIL import Image
-files=sorted(glob.glob('stills/s_*.png'))
-ims=[Image.open(f).convert('RGB') for f in files]
-w,h=ims[0].size
-cols=4
-rows=(len(ims)+cols-1)//cols
-sheet=Image.new('RGB',(cols*w,rows*h),(10,12,18))
-for i,im in enumerate(ims): sheet.paste(im,((i%cols)*w,(i//cols)*h))
-sheet.save('stills/sheet_short1.jpg',quality=90)
-print(sheet.size)
-PY
+          import glob
+          from PIL import Image
+          files = sorted(glob.glob('stills/s_*.png'))
+          ims = [Image.open(f).convert('RGB') for f in files]
+          w, h = ims[0].size
+          cols = 4
+          rows = (len(ims) + cols - 1) // cols
+          sheet = Image.new('RGB', (cols * w, rows * h), (10, 12, 18))
+          for i, im in enumerate(ims):
+              sheet.paste(im, ((i % cols) * w, (i // cols) * h))
+          sheet.save('stills/sheet_short1.jpg', quality=90)
+          print(sheet.size)
+          PY
       - name: Upload preview
         if: ${{ inputs.preview == '1' }}
         uses: actions/upload-artifact@v4
         with:
           name: beast-toon-short1-preview
           path: projects/beast-gevaudan/toon-shorts/s1/stills/
-      - name: Full render
+      - name: Full render + audio
         if: ${{ inputs.preview == '0' }}
         run: |
           cd projects/beast-gevaudan/toon-shorts/s1
@@ -63,11 +64,24 @@ PY
         run: |
           cd projects/beast-gevaudan/toon-shorts/s1
           mkdir -p out
-          ffmpeg -y -v error -framerate 24 -i frames/f%04d.png -i final_audio.wav -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -r 24 -c:a aac -aac_coder fast -b:a 192k -ar 48000 -ac 2 -shortest -threads 4 -movflags +faststart out/beast-toon-short1.mp4
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=nw=1 out/beast-toon-short1.mp4
+          ffmpeg -y -v error -framerate 24 -i frames/f%04d.png -i final_audio.wav -c:v libx264 -profile:v high -preset veryfast -crf 18 -pix_fmt yuv420p -r 24 -c:a aac -aac_coder fast -b:a 192k -ar 48000 -ac 2 -shortest -threads 4 -movflags +faststart out/beast-toon-short1.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,profile,width,height,r_frame_rate -of default=nw=1 out/beast-toon-short1.mp4
           ffmpeg -hide_banner -nostats -i out/beast-toon-short1.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -14 > out/loudness.txt
           cat out/loudness.txt
-          ffmpeg -y -v error -i out/beast-toon-short1.mp4 -vf "fps=1/2.4,scale=270:-1,tile=5x3" -frames:v 1 out/sheet_short1.jpg || true
+          python - <<'PY'
+          import glob, numpy as np
+          from PIL import Image
+          files = sorted(glob.glob('frames/f*.png'))
+          a = np.asarray(Image.open('frames/f0000.png').convert('RGB')).astype(np.float32)
+          b = np.asarray(Image.open(files[-1]).convert('RGB')).astype(np.float32)
+          mse = float(np.mean((a - b) ** 2))
+          psnr = 99.0 if mse < 1e-9 else 10 * np.log10(255.0 ** 2 / mse)
+          lines = ['frames=%d' % len(files), 'seam_psnr_db=%.2f' % psnr]
+          print('\n'.join(lines))
+          open('out/qa.txt', 'w').write('\n'.join(lines) + '\n')
+          PY
+          ffmpeg -y -v error -i out/beast-toon-short1.mp4 -vf "fps=1/2.25,scale=270:-1,tile=4x3" -frames:v 1 out/sheet_short1.jpg || true
+          cp final_audio.wav out/
       - name: Upload final
         if: ${{ inputs.preview == '0' }}
         uses: actions/upload-artifact@v4

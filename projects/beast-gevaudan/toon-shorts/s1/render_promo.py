@@ -49,18 +49,11 @@ def paint(cv, t):
     CR.myth_record_split(cv, t)
     CR.end_tease(cv, t)
     PL.edge_shades(cv, 170, 210)
-    if t < TM.CUTS[6]:
-        PL.header_bug(cv, t)
+    PL.header_bug(cv, t)
     if getattr(TM, "KARAOKE", False) and KA.available(toon_dir=HERE):
         KA.draw_auto(cv, t, TM.CAPTIONS, toon_dir=HERE)
     else:
         SC.draw_captions(cv, t, TM.CAPTIONS)
-    # gentle fade in / out (frame 0 stays legible so layout QA never sees a blank hook)
-    fin = 0.82 + 0.18 * PL.clamp01((t - 0.0) / 0.16)
-    fout = PL.clamp01((TM.DUR - 0.02 - t) / 0.30)
-    f = min(fin, fout)
-    if f < 1.0:
-        cv.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), PL.P_fill((4, 5, 9), int(255 * (1.0 - f))))
 
 
 def render_image(fi):
