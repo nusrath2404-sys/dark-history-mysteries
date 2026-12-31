@@ -60,6 +60,8 @@ jobs:
           sheet.save("stills/sheet_s%d.jpg" % ${{ matrix.short }}, quality=88)
           print("sheet", sheet.size)
           PY
+          # exercise the audio mix/master path in preview mode too
+          python short_audio.py --short ${{ matrix.short }} --out stills/short${{ matrix.short }}_preview.wav
 
       - name: Upload preview sheet
         if: ${{ inputs.preview == '1' }}
