@@ -43,9 +43,9 @@ different project and lives in its own repo.
 `voice-tests.yml` runs on every push that touches `voice/` (or manually via **Actions → Run workflow**).
 
 ```bash
-gh workflow run voice-tests.yml -R aleenz1102/dark-history-mysteries
-gh run list -R aleenz1102/dark-history-mysteries -L 3
-gh run download <run-id> -R aleenz1102/dark-history-mysteries -D /sdcard/Download/Antigem/projects/dhm-beast-voice-tests
+gh workflow run voice-tests.yml -R nusrath2404-sys/dark-history-mysteries
+gh run list -R nusrath2404-sys/dark-history-mysteries -L 3
+gh run download <run-id> -R nusrath2404-sys/dark-history-mysteries -D /sdcard/Download/Antigem/projects/dhm-beast-voice-tests
 ```
 
 Artifacts: `voice-tests` → `hi_<voice>.wav`, `hinglish_<voice>.wav`, `en_<voice>.wav`, `report.txt`.
