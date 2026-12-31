@@ -97,7 +97,13 @@ def _hook(cv, lt):
     cv.translate(700, my)
     cv.rotate(1.4 * math.sin(ph))
     cv.translate(-700, -my)
-    draw_france_map(cv, 700, my, 1.0, 0.0, marks=3, alpha=255, label=True)
+    draw_france_map(cv, 700, my, 1.0, 0.0, marks=3, alpha=255, label=False)
+    # cream label tag beside the pin so "GÉVAUDAN" reads on the dark sky
+    px_, py_ = 700 + 56, my + 80
+    stroke(cv, [(px_ + 18, py_ - 6), (804, my + 40)], INKC, 5, 255)
+    draw_torn_panel(cv, 906, my + 34, 214, 62, 2.0, seed=44, fill=PAGE, fill2=PAGE_DK,
+                    outline=INKC, ow=4.0, amp=3.5)
+    draw_text(cv, "GÉVAUDAN", ELITE, 24, 906, my + 43, INKC, 255, "center")
     cv.restore()
     # Beast silhouette (breathing squash, pulsing eye glow)
     ex, ey = 400 + 206 * 1.04, 1410 - 348 * 1.04
