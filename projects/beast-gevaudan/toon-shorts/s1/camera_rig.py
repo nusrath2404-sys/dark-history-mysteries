@@ -344,12 +344,24 @@ def foreground_layer(cv, t, dx=0.0, dy=0.0, bunting=None):
         bunting = not is_sober(t)
     cv.save(); cv.translate(dx * 0.28, dy * 0.20)
     if bunting:
+        # In the hook scenes (open + loop) the garland sway is periodic in LOOP_PERIOD
+        # so the loop's last frame matches frame 0 exactly.
+        lp = getattr(TM, "LOOP_PERIOD", None) if TM is not None else None
+        cuts = getattr(TM, "CUTS", {}) if TM is not None else {}
+        hook_ph = None
+        if lp and cuts and 2 in cuts and 8 in cuts and (t < cuts[2] or t >= cuts[8]):
+            lt = t if t < cuts[2] else t - cuts[8]
+            hook_ph = 2.0 * math.pi * lt / lp
         x0, x1 = 590, 1130
         pts = []
         for k in range(13):
             u = k / 12
             xx = x0 + (x1 - x0) * u
-            yy = 128 + 46 * math.sin(u * math.pi) + 5 * math.sin(t * 2.2 + u * 5)
+            if hook_ph is None:
+                bob = 5 * math.sin(t * 2.2 + u * 5)
+            else:
+                bob = 5 * math.sin(2.0 * hook_ph + u * 5)
+            yy = 128 + 46 * math.sin(u * math.pi) + bob
             pts.append((xx, yy))
         stroke(cv, pts, (32, 26, 24), 5, 235)
         cols = (RUST, GOLD_LT, (196, 186, 160), (96, 118, 150))
@@ -357,7 +369,10 @@ def foreground_layer(cv, t, dx=0.0, dy=0.0, bunting=None):
             ax, ay = pts[k]
             bx, by = pts[k + 1]
             mx, my = (ax + bx) / 2, (ay + by) / 2
-            sway = 10 * math.sin(t * 2.6 + k * 0.8)
+            if hook_ph is None:
+                sway = 10 * math.sin(t * 2.6 + k * 0.8)
+            else:
+                sway = 10 * math.sin(2.0 * hook_ph + k * 0.8)
             path_fill(cv, poly([(ax + 4, ay), (bx - 4, by), (mx + sway, my + 58)]),
                       cols[k % 4], 240, INKC, 4)
     rng = random.Random(99)
