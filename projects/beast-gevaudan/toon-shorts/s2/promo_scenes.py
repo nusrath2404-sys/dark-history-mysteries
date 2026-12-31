@@ -335,8 +335,8 @@ def sc6(cv, t):
     draw_clouds(cv, t, 260, 470, n=3, col=(250, 224, 198), a=130, seed=9, speed=14.0)
     draw_confetti(cv, t, S6["confetti"], n=30, seed=13)
     # hanging bronze bell, left
-    stroke(cv, [(116, 200), (116, 278)], INKC, 14)
-    draw_bell(cv, 116, 278, 1.0, t, swing=9.0)
+    stroke(cv, [(58, 168), (58, 262)], INKC, 13)
+    draw_bell(cv, 58, 262, 0.76, t, swing=9.0)
     # relieved villagers
     person(cv, 250, 1432, 0.72, t, kind="town_c", flip=1, look=(0.15, -0.22), mouth="grin",
            brows=0.25, hl=(-158, -416), hr=(158, -420), bob=1.0)

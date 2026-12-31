@@ -434,8 +434,8 @@ def draw_medallion(cv, cx, cy, r, sc=1.0, rot=0.0, line1="ANTOINE", line2="CELEB
     path_fill(cv, poly([(r * .42, r * .78), (r * .10, r * .86), (r * .22, r * 1.55), (r * .48, r * 1.32), (r * .66, r * 1.5)]),
               RUST, 255, INKC, 7)
     path_fill(cv, star_path(0, -r * 0.44, r * 0.17, r * 0.07, 5, -math.pi / 2), RUST, 255, INKC, 5)
-    draw_text(cv, line1, PLAY_XB, int(r * 0.42), 0, r * 0.16, INKC, 255, "center")
-    draw_text(cv, line2, PLAY_XB, int(r * 0.25), 0, r * 0.48, RUST, 255, "center")
+    draw_text(cv, line1, PLAY_XB, int(r * 0.31), 0, r * 0.18, INKC, 255, "center")
+    draw_text(cv, line2, PLAY_XB, int(r * 0.185), 0, r * 0.50, RUST, 255, "center")
     # little laurel ticks
     for sgn in (-1, 1):
         for k in range(3):
