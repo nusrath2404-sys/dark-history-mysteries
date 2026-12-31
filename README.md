@@ -52,6 +52,22 @@ Artifacts: `voice-tests` → `hi_<voice>.wav`, `hinglish_<voice>.wav`, `en_<voic
 
 Hindi voices in Kokoro v1.0: `hf_alpha`, `hf_beta` (female) · `hm_omega`, `hm_psi` (male).
 
+## Shorts VO (fast cuts, EN + Hinglish)
+
+`beast-shorts-vo.yml` synthesises the Shorts narration one cue at a time with Kokoro v1.0
+(`voice/short_vo.py`), trims silence, joins with fixed gaps and writes real per-cue timings.
+
+```bash
+gh workflow run beast-shorts-vo.yml -R nusrath2404-sys/dark-history-mysteries \
+  -f voice_en=am_onyx -f speed_en=1.2 -f voice_hi=hm_omega -f speed_hi=1.2 -f only=all
+```
+
+Artifact `beast-shorts-vo`: `short1_en.wav`, `short2_en.wav`, `short1_hi.wav`, `short2_hi.wav`,
+each with `_cues.json`, plus `report.txt`. Files land in `projects/beast-gevaudan/shorts-vo/`;
+the English pair is copied to `toon-shorts/s1|s2/vo/` as `short1_vo.wav` / `short2_vo.wav`.
+The toon Shorts workflows then re-time and render to the fast cut (`beast-shorts-toon-short1.yml`,
+`beast-shorts-toon-short2.yml`).
+
 ## Launch schedule — Beast of Gévaudan
 
 | Slot | US time | IST | Item |
