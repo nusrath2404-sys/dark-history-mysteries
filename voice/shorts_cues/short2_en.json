@@ -1,0 +1,21 @@
+{
+ "slug": "short2_en",
+ "short": 2,
+ "lang": "en-us",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "lead": 0.14,
+ "gap": 0.16,
+ "tail": 0.3,
+ "cues": [
+  "Survivors, including Marie-Jeanne Vallet, were brought to look at the body.",
+  "They identified it as the beast.",
+  "The wolf was taken to the King, stuffed, and displayed at court.",
+  "Antoine was celebrated.",
+  "Poems were written about him.",
+  "The people of Gévaudan believed the nightmare was over.",
+  "It was not.",
+  "The attacks continued.",
+  "Almost two years later, the killings were still going on."
+ ]
+}

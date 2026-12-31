@@ -1,0 +1,21 @@
+{
+ "slug": "short1_en",
+ "short": 1,
+ "lang": "en-us",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "lead": 0.14,
+ "gap": 0.16,
+ "tail": 0.3,
+ "cues": [
+  "In 1764, a remote region in southern France",
+  "was stalked by something nobody could identify.",
+  "It killed shepherds.",
+  "It killed children.",
+  "It attacked in broad daylight.",
+  "By the time it was over, it had struck more than one hundred times.",
+  "This is the true story of the Beast of Gévaudan — and why,",
+  "more than two hundred and fifty years later,",
+  "nobody can say for sure what it was."
+ ]
+}
