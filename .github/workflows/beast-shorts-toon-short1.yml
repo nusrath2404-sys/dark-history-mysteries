@@ -1,0 +1,76 @@
+name: Beast Toon — Short 1 preview/full
+
+on:
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: "1=stills only, 0=full render"
+        required: true
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  short1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libgles2 libfontconfig1 ffmpeg
+          python -m pip install --quiet skia-python numpy pillow scipy soundfile
+      - name: Preview + audio
+        if: ${{ inputs.preview == '1' }}
+        run: |
+          cd projects/beast-gevaudan/toon-shorts/s1
+          python render_promo.py --stills 0.5 2.5 5.2 7.0 9.0 10.7 12.3 15.2 18.8 21.8 25.4
+          python score_promo.py
+          python mix_promo.py --voice vo/short1_vo.wav --target -16.3 --tp 0.70
+          python - <<'PY'
+import glob
+from PIL import Image
+files=sorted(glob.glob('stills/s_*.png'))
+ims=[Image.open(f).convert('RGB') for f in files]
+w,h=ims[0].size
+cols=4
+rows=(len(ims)+cols-1)//cols
+sheet=Image.new('RGB',(cols*w,rows*h),(10,12,18))
+for i,im in enumerate(ims): sheet.paste(im,((i%cols)*w,(i//cols)*h))
+sheet.save('stills/sheet_short1.jpg',quality=90)
+print(sheet.size)
+PY
+      - name: Upload preview
+        if: ${{ inputs.preview == '1' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: beast-toon-short1-preview
+          path: projects/beast-gevaudan/toon-shorts/s1/stills/
+      - name: Full render
+        if: ${{ inputs.preview == '0' }}
+        run: |
+          cd projects/beast-gevaudan/toon-shorts/s1
+          python render_promo.py --full --workers 4
+          python score_promo.py
+          python mix_promo.py --voice vo/short1_vo.wav --target -16.3 --tp 0.70
+      - name: Encode and QA
+        if: ${{ inputs.preview == '0' }}
+        run: |
+          cd projects/beast-gevaudan/toon-shorts/s1
+          mkdir -p out
+          ffmpeg -y -v error -framerate 24 -i frames/f%04d.png -i final_audio.wav -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -r 24 -c:a aac -aac_coder fast -b:a 192k -ar 48000 -ac 2 -shortest -threads 4 -movflags +faststart out/beast-toon-short1.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=nw=1 out/beast-toon-short1.mp4
+          ffmpeg -hide_banner -nostats -i out/beast-toon-short1.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -14 > out/loudness.txt
+          cat out/loudness.txt
+          ffmpeg -y -v error -i out/beast-toon-short1.mp4 -vf "fps=1/2.4,scale=270:-1,tile=5x3" -frames:v 1 out/sheet_short1.jpg || true
+      - name: Upload final
+        if: ${{ inputs.preview == '0' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: beast-toon-short1-final
+          path: projects/beast-gevaudan/toon-shorts/s1/out/
