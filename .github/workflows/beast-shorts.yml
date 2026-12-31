@@ -1,0 +1,106 @@
+name: Beast of Gevaudan — Shorts render
+
+on:
+  workflow_dispatch:
+    inputs:
+      short:
+        description: "1, 2 or all"
+        required: true
+        default: "all"
+      preview:
+        description: "1 = only render preview stills (fast), 0 = full render + mux"
+        required: true
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Short ${{ matrix.short }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        short: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: |
+          python -m pip install --quiet skia-python numpy pillow
+
+      - name: Previews (stills)
+        if: ${{ inputs.preview == '1' }}
+        run: |
+          cd projects/beast-gevaudan/render
+          if [ "${{ matrix.short }}" = "1" ]; then
+            TS="0.5 2.5 5.2 7.0 9.0 10.7 12.3 15.2 18.8 21.8 25.4"
+          else
+            TS="0.5 2.5 5.0 7.2 9.4 11.2 13.2 15.5 17.8 19.0 21.6 23.9"
+          fi
+          python short_render.py --short ${{ matrix.short }} --stills $TS
+          python - <<'PY'
+          import glob, os
+          from PIL import Image
+          files = sorted(glob.glob("stills/s%d_*.png" % ${{ matrix.short }}))
+          ims = [Image.open(f).convert("RGB") for f in files]
+          w, h = ims[0].size
+          cols = min(5, len(ims)); rows = (len(ims) + cols - 1) // cols
+          sheet = Image.new("RGB", (cols * w, rows * h), (0, 0, 0))
+          for i, im in enumerate(ims):
+              sheet.paste(im, ((i % cols) * w, (i // cols) * h))
+          sheet.save("stills/sheet_s%d.jpg" % ${{ matrix.short }}, quality=88)
+          print("sheet", sheet.size)
+          PY
+
+      - name: Upload preview sheet
+        if: ${{ inputs.preview == '1' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: beast-short${{ matrix.short }}-stills
+          path: projects/beast-gevaudan/render/stills/
+
+      - name: Render frames
+        if: ${{ inputs.preview == '0' }}
+        run: |
+          cd projects/beast-gevaudan/render
+          python short_render.py --short ${{ matrix.short }} --full --workers 4
+
+      - name: Audio mix + master
+        if: ${{ inputs.preview == '0' }}
+        run: |
+          cd projects/beast-gevaudan/render
+          python short_audio.py --short ${{ matrix.short }} --out audio/short${{ matrix.short }}.wav
+
+      - name: Encode + mux
+        if: ${{ inputs.preview == '0' }}
+        run: |
+          cd projects/beast-gevaudan/render
+          mkdir -p out
+          ffmpeg -y -v error -framerate 24 -i frames/short${{ matrix.short }}/f%04d.png \
+            -i audio/short${{ matrix.short }}.wav \
+            -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -r 24 \
+            -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart \
+            out/beast-short${{ matrix.short }}.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate \
+            -of default=nw=1 out/beast-short${{ matrix.short }}.mp4
+          # contact sheet from the final mp4
+          ffmpeg -y -v error -i out/beast-short${{ matrix.short }}.mp4 \
+            -vf "fps=1/2.4,scale=270:-1,tile=5x3" -frames:v 1 out/sheet_short${{ matrix.short }}.jpg || true
+          ffmpeg -hide_banner -nostats -i out/beast-short${{ matrix.short }}.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -12 > out/loudness_short${{ matrix.short }}.txt
+          cat out/loudness_short${{ matrix.short }}.txt
+          cp vo/cues_short${{ matrix.short }}.json out/ || true
+          cp vo/short${{ matrix.short }}_vo.wav out/ || true
+
+      - name: Upload final
+        if: ${{ inputs.preview == '0' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: beast-short${{ matrix.short }}-final
+          path: projects/beast-gevaudan/render/out/
