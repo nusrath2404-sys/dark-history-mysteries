@@ -37,7 +37,7 @@ PAPER = (240, 230, 202)
 PAPER_DK = (214, 198, 160)
 MUTED = (168, 156, 138)
 
-SHORT_DUR = {1: 27.00, 2: 24.20}
+SHORT_DUR = {1: 27.00, 2: 24.1666667}   # short 2 = exactly 580 frames @ 24 fps
 
 _SCEN = None
 
@@ -301,7 +301,8 @@ def prep_cues(cues, dur):
                         _until=min(dur, c["end"] + 0.30)))
     for i in range(len(out) - 1):
         out[i]["_until"] = min(out[i]["_until"], out[i + 1]["_from"])
-    out[-1]["_until"] = min(dur - 0.04, out[-1]["_until"])
+    # leave the final frame caption-free so the loop seam matches frame 0
+    out[-1]["_until"] = min(dur - 2.0 / FPS, out[-1]["_until"])
     return out
 
 
@@ -507,8 +508,9 @@ def draw_short1(cv, t):
         tag(cv, "1764 – 1767", 540, 1190, t, 19.10, size=48, fname=ELITE, rot=1.2, seed=19,
             fill=(26, 20, 26), fill2=(12, 10, 14), fg=GOLD_LT, outline=GOLD)
     else:
-        # periodic hook card fills the last 2.90 s and matches frame 0 at the loop seam
-        hook1(cv, t - S1_LOOP, dur=2.90)
+        # one periodic cycle from S1_LOOP to the last frame: at the last frame the
+        # phase reaches 2*pi, which is identical to frame 0's phase 0 (exact loop seam)
+        hook1(cv, t - S1_LOOP, dur=SHORT_DUR[1] - 1.0 / FPS - S1_LOOP)
 
 
 # ------------------------------------------------------------------ SHORT 2
