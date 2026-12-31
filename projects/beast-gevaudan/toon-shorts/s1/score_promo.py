@@ -13,7 +13,7 @@ if HERE not in sys.path:
 import score_lib as LI
 import score_music as MU
 import score_sfx as SF
-from promo_timings import DUR, CAPTIONS, CUTS
+from promo_timings import DUR, CAPTIONS, CUTS, OUT_CUTS, OUT_DUR
 
 try:                              # licensed real foley is summed into the SFX stem if present
     import score_foley as FO
@@ -54,8 +54,8 @@ def main():
         print("wrote %-10s dur %.3fs rms %.2f dB peak %.3f" % (
             name, len(arr) / SR, 20 * np.log10(np.sqrt(np.mean(arr ** 2)) + 1e-9), float(np.max(np.abs(arr)))), flush=True)
     # quick per-scene RMS summary of the raw stems
-    for k in sorted(CUTS):
-        a, b = int(CUTS[k] * SR), int((CUTS[k + 1] if k < 6 else DUR) * SR)
+    for k in sorted(OUT_CUTS):
+        a, b = int(OUT_CUTS[k] * SR), int(OUT_CUTS.get(k + 1, OUT_DUR) * SR)
         print("  S%d %.2f-%.2f  music %.1f dB  sfx %.1f dB" % (
             k, a / SR, b / SR,
             20 * np.log10(np.sqrt(np.mean(mus[a:b] ** 2)) + 1e-9),

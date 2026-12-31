@@ -1,49 +1,56 @@
 {
- "duration": 27.0,
+ "slug": "short1_en",
+ "short": 1,
+ "lang": "en-us",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "duration": 22.091,
+ "peak": 0.863,
+ "gain": 1.0,
  "cues": [
   {
-   "start": 0.25,
-   "end": 4.42,
+   "start": 0.14,
+   "end": 3.854,
    "text": "In 1764, a remote region in southern France"
   },
   {
-   "start": 4.46,
-   "end": 7.82,
+   "start": 4.014,
+   "end": 6.501,
    "text": "was stalked by something nobody could identify."
   },
   {
-   "start": 8.48,
-   "end": 9.8,
+   "start": 6.661,
+   "end": 7.917,
    "text": "It killed shepherds."
   },
   {
-   "start": 10.08,
-   "end": 11.22,
+   "start": 8.077,
+   "end": 9.507,
    "text": "It killed children."
   },
   {
-   "start": 11.42,
-   "end": 13.28,
+   "start": 9.667,
+   "end": 11.246,
    "text": "It attacked in broad daylight."
   },
   {
-   "start": 13.79,
-   "end": 17.31,
+   "start": 11.406,
+   "end": 14.452,
    "text": "By the time it was over, it had struck more than one hundred times."
   },
   {
-   "start": 17.88,
-   "end": 20.93,
+   "start": 14.612,
+   "end": 17.424,
    "text": "This is the true story of the Beast of Gévaudan — and why,"
   },
   {
-   "start": 21.14,
-   "end": 24.06,
+   "start": 17.584,
+   "end": 19.673,
    "text": "more than two hundred and fifty years later,"
   },
   {
-   "start": 24.1,
-   "end": 26.72,
+   "start": 19.833,
+   "end": 21.791,
    "text": "nobody can say for sure what it was."
   }
  ]

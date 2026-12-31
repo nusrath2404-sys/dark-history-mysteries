@@ -29,9 +29,9 @@ jobs:
         if: ${{ inputs.preview == '1' }}
         run: |
           cd projects/beast-gevaudan/toon-shorts/s1
-          python render_promo.py --stills 0.0 2.2 5.6 7.4 9.2 10.8 12.6 14.8 16.2 19.5 22.4 25.5
+          python render_promo.py --stills 0.0 1.8 3.3 4.6 6.2 7.2 8.7 10.5 12.95 15.3 17.4 20.4 22.0
           python score_promo.py
-          python mix_promo.py --voice vo/short1_vo.wav --target -16.8 --tp 0.70
+          python mix_promo.py --voice vo/short1_vo.wav --target -16.2 --tp 0.70
           python - <<'PY'
           import glob
           from PIL import Image
@@ -58,7 +58,7 @@ jobs:
           cd projects/beast-gevaudan/toon-shorts/s1
           python render_promo.py --full --workers 4
           python score_promo.py
-          python mix_promo.py --voice vo/short1_vo.wav --target -16.8 --tp 0.70
+          python mix_promo.py --voice vo/short1_vo.wav --target -16.2 --tp 0.70
       - name: Encode and QA
         if: ${{ inputs.preview == '0' }}
         run: |
@@ -80,7 +80,7 @@ jobs:
           print('\n'.join(lines))
           open('out/qa.txt', 'w').write('\n'.join(lines) + '\n')
           PY
-          ffmpeg -y -v error -i out/beast-toon-short1.mp4 -vf "fps=1/2.25,scale=270:-1,tile=4x3" -frames:v 1 out/sheet_short1.jpg || true
+          ffmpeg -y -v error -i out/beast-toon-short1.mp4 -vf "fps=1/2.0,scale=270:-1,tile=4x3" -frames:v 1 out/sheet_short1.jpg || true
           cp final_audio.wav out/
       - name: Upload final
         if: ${{ inputs.preview == '0' }}

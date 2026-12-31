@@ -26,34 +26,39 @@ import karaoke_captions as KA
 W, H, FPS = PL.W, PL.H, TM.FPS
 FRAME_DIR = os.path.join(HERE, "frames")
 STILL_DIR = os.path.join(HERE, "stills")
-NF = TM.NFRAMES
+NF = getattr(TM, "OUT_NFRAMES", TM.NFRAMES)
 
 
 def paint(cv, t):
     # V2 preset hooks (all optional): camera wrap, parallax foreground, page wipe,
     # story-payoff HUD (METER/SPLIT/TEASE) and karaoke captions from word_timings.json.
     # A plain V1 project (no TM.CAM / FOREGROUND / KARAOKE) renders exactly as before.
+    # Fast VO cut: t is the new (shorter) VO timeline; u is the design timeline.
+    # Every visual layer runs on u so cuts, camera, wipes and the loop hook stay
+    # frame-exact; captions use the new VO windows on t.
+    u = TM.warp(t) if hasattr(TM, "warp") else t
     cam = bool(CR.CAM)
     if cam:
-        CR.camera_apply(cv, t)
-    SC.scene_at(t)(cv, t)
+        CR.camera_apply(cv, u)
+    SC.scene_at(u)(cv, u)
     if cam:
-        CR.whip_lines(cv, t)
+        CR.whip_lines(cv, u)
         CR.camera_end(cv)
     if cam or getattr(TM, "FOREGROUND", False):
-        cdx, cdy, _, _ = CR.camera_state(t)
-        CR.foreground_layer(cv, t, cdx, cdy)
+        cdx, cdy, _, _ = CR.camera_state(u)
+        CR.foreground_layer(cv, u, cdx, cdy)
     if cam and getattr(TM, "PAGE_WIPE", True):
-        CR.page_wipe(cv, t)
-    CR.music_meter(cv, t)
-    CR.myth_record_split(cv, t)
-    CR.end_tease(cv, t)
+        CR.page_wipe(cv, u)
+    CR.music_meter(cv, u)
+    CR.myth_record_split(cv, u)
+    CR.end_tease(cv, u)
     PL.edge_shades(cv, 170, 210)
-    PL.header_bug(cv, t)
+    PL.header_bug(cv, u)
+    caps = getattr(TM, "CAPTIONS_OUT", TM.CAPTIONS)
     if getattr(TM, "KARAOKE", False) and KA.available(toon_dir=HERE):
-        KA.draw_auto(cv, t, TM.CAPTIONS, toon_dir=HERE)
+        KA.draw_auto(cv, t, caps, toon_dir=HERE)
     else:
-        SC.draw_captions(cv, t, TM.CAPTIONS)
+        SC.draw_captions(cv, t, caps)
 
 
 def render_image(fi):

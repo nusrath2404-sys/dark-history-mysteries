@@ -1,0 +1,57 @@
+{
+ "slug": "short2_en",
+ "short": 2,
+ "lang": "en-us",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "duration": 20.7443,
+ "peak": 0.9026,
+ "gain": 1.0,
+ "cues": [
+  {
+   "start": 0.14,
+   "end": 3.586,
+   "text": "Survivors, including Marie-Jeanne Vallet, were brought to look at the body."
+  },
+  {
+   "start": 3.746,
+   "end": 5.552,
+   "text": "They identified it as the beast."
+  },
+  {
+   "start": 5.712,
+   "end": 8.515,
+   "text": "The wolf was taken to the King, stuffed, and displayed at court."
+  },
+  {
+   "start": 8.675,
+   "end": 10.396,
+   "text": "Antoine was celebrated."
+  },
+  {
+   "start": 10.556,
+   "end": 12.107,
+   "text": "Poems were written about him."
+  },
+  {
+   "start": 12.267,
+   "end": 14.944,
+   "text": "The people of Gévaudan believed the nightmare was over."
+  },
+  {
+   "start": 15.104,
+   "end": 15.914,
+   "text": "It was not."
+  },
+  {
+   "start": 16.074,
+   "end": 17.646,
+   "text": "The attacks continued."
+  },
+  {
+   "start": 17.806,
+   "end": 20.444,
+   "text": "Almost two years later, the killings were still going on."
+  }
+ ]
+}

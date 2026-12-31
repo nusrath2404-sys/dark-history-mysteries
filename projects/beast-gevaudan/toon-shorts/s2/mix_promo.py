@@ -30,7 +30,9 @@ from scipy.ndimage import maximum_filter1d, uniform_filter1d
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
-from promo_timings import CAPTIONS, CUTS, DUR
+import promo_timings as _TM
+CAPTIONS, CUTS, DUR = _TM.CAPTIONS, _TM.CUTS, _TM.DUR
+OUT_CUTS, OUT_DUR = _TM.OUT_CUTS, _TM.OUT_DUR
 
 SR = 48000
 REF_RMS = 10 ** (-16.5 / 20.0)
@@ -143,7 +145,8 @@ def main():
         duck.min(), 20 * np.log10(max(duck.min(), 1e-9)), 100.0 * np.mean(env > 0.5)), flush=True)
 
     mix0 = (voice if voice is not None else 0.0) + music + sfx
-    for label, a, b in [("S%d" % j, CUTS[j], CUTS[j + 1] if j < 6 else DUR) for j in range(1, 7)]:
+    for j in sorted(OUT_CUTS):
+        label, a, b = "S%d" % j, OUT_CUTS[j], OUT_CUTS.get(j + 1, OUT_DUR)
         seg = mix0[int(a * SR):int(b * SR)]
         print("  pre-normalize %s %.2f-%.2f rms %.2f dBFS peak %.3f" % (
             label, a, b, 20 * np.log10(np.sqrt(np.mean(seg ** 2)) + 1e-9), float(np.max(np.abs(seg)))), flush=True)
@@ -173,7 +176,8 @@ def main():
         TARGET_DB, 20 * np.log10(np.sqrt(np.mean(mix.astype(np.float64) ** 2)) + 1e-12),
         float(np.max(np.abs(mix))), 20 * np.log10(tp + 1e-12)), flush=True)
     # per-section post-normalize RMS (caption sections vs end card)
-    for label, a, b in [("S%d" % j, CUTS[j], CUTS[j + 1] if j < 6 else DUR) for j in range(1, 7)]:
+    for j in sorted(OUT_CUTS):
+        label, a, b = "S%d" % j, OUT_CUTS[j], OUT_CUTS.get(j + 1, OUT_DUR)
         seg = mix.astype(np.float64)[int(a * SR):int(b * SR)]
         print("  final %s %.2f-%.2f rms %.2f dBFS peak %.2f dBFS" % (
             label, a, b, 20 * np.log10(np.sqrt(np.mean(seg ** 2)) + 1e-12),

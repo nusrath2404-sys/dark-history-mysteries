@@ -70,3 +70,46 @@ CAPTIONS = [
 
 # no shake at t=0 (loop seam) and none near the final frame
 SHAKES = [(4.10, 6), (6.48, 8), (10.35, 6), (14.00, 5), (17.64, 13), (18.10, 10), (18.68, 7), (20.20, 8)]
+
+# ================================================================ fast VO cut (31 Dec 2026)
+# Shorts VO re-synthesised with Kokoro am_onyx at speed 1.2 (20.744 s instead of
+# the old 24.167 s am_liam 0.73 cut).  The design-time layout above (CUTS, S*,
+# CAM, SOBER, SHAKES, LOOP_PERIOD) is kept unchanged; at render time warp() maps
+# the new VO timeline onto it, piecewise linear and frame-exact at every cut, so
+# scenes, camera, wipes, shakes and the periodic loop hook still land on the cuts.
+# Captions get the new windows below.
+OUT_DUR = 20.744
+OUT_NFRAMES = 497
+OUT_CUTS = {1: 0.0, 2: 3.67, 3: 5.63, 4: 8.60, 5: 10.48, 6: 12.19, 7: 15.01, 8: 17.75}
+_WARP_T = [0.0, 3.67, 5.63, 8.60, 10.48, 12.19, 15.01, 17.75, (OUT_NFRAMES - 1) / FPS]
+_WARP_U = [0.0, CUTS[2], CUTS[3], CUTS[4], CUTS[5], CUTS[6], CUTS[7], CUTS[8], (NFRAMES - 1) / FPS]
+
+
+def warp(t):
+    """New VO time (s) -> design time (s), piecewise linear between cut anchors."""
+    if t <= _WARP_T[0]:
+        return _WARP_U[0]
+    for i in range(1, len(_WARP_T)):
+        if t <= _WARP_T[i]:
+            a, b = _WARP_T[i - 1], _WARP_T[i]
+            q = (t - a) / (b - a) if b > a else 0.0
+            return _WARP_U[i - 1] + (_WARP_U[i] - _WARP_U[i - 1]) * q
+    return _WARP_U[-1]
+
+
+def unwarp(u):
+    """Design time (s) -> new VO time (s) (inverse of warp, for score beats)."""
+    if u <= _WARP_U[0]:
+        return _WARP_T[0]
+    for i in range(1, len(_WARP_U)):
+        if u <= _WARP_U[i]:
+            a, b = _WARP_U[i - 1], _WARP_U[i]
+            q = (u - a) / (b - a) if b > a else 0.0
+            return _WARP_T[i - 1] + (_WARP_T[i] - _WARP_T[i - 1]) * q
+    return _WARP_T[-1]
+
+
+DUR = OUT_DUR   # score_lib uses N = round(DUR * SR); mix length still follows the voice file
+_WIN_OUT = [(0.12, 3.63), (3.73, 5.59), (5.69, 8.56), (8.66, 10.44), (10.54, 12.15),
+            (12.25, 14.98), (15.08, 15.97), (16.05, 17.69), (17.83, 20.50)]
+CAPTIONS_OUT = [dict(c, t0=a, t1=b) for c, (a, b) in zip(CAPTIONS, _WIN_OUT)]

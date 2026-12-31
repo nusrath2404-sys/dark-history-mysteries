@@ -1,0 +1,45 @@
+Shorts VO (Kokoro v1.0) — one clip per cue, fixed gap, real timings
+=== short1_en  voice=am_onyx lang=en-us speed=1.2 cues=9 total=22.09s peak=0.863 gain=1.000 ===
+  n   start    end     dur   words   gen  text
+   1   0.14   3.85   3.71     8   1.6s  In 1764, a remote region in southern France
+   2   4.01   6.50   2.49     7   1.2s  was stalked by something nobody could identify.
+   3   6.66   7.92   1.26     3   0.6s  It killed shepherds.
+   4   8.08   9.51   1.43     3   0.7s  It killed children.
+   5   9.67  11.25   1.58     5   0.9s  It attacked in broad daylight.
+   6  11.41  14.45   3.05    14   1.4s  By the time it was over, it had struck more than one hundred times.
+   7  14.61  17.42   2.81    13   1.3s  This is the true story of the Beast of Gévaudan — and why,
+   8  17.58  19.67   2.09     8   1.0s  more than two hundred and fifty years later,
+   9  19.83  21.79   1.96     8   1.0s  nobody can say for sure what it was.
+=== short2_en  voice=am_onyx lang=en-us speed=1.2 cues=9 total=20.74s peak=0.9026 gain=1.000 ===
+  n   start    end     dur   words   gen  text
+   1   0.14   3.59   3.45    11   1.6s  Survivors, including Marie-Jeanne Vallet, were brought to look at the body.
+   2   3.75   5.55   1.81     6   0.9s  They identified it as the beast.
+   3   5.71   8.52   2.80    12   1.3s  The wolf was taken to the King, stuffed, and displayed at court.
+   4   8.68  10.40   1.72     3   0.8s  Antoine was celebrated.
+   5  10.56  12.11   1.55     5   0.8s  Poems were written about him.
+   6  12.27  14.94   2.68     9   1.3s  The people of Gévaudan believed the nightmare was over.
+   7  15.10  15.91   0.81     3   0.4s  It was not.
+   8  16.07  17.65   1.57     3   0.7s  The attacks continued.
+   9  17.81  20.44   2.64    10   1.3s  Almost two years later, the killings were still going on.
+=== short1_hi  voice=hm_omega lang=hi speed=1.2 cues=9 total=29.96s peak=0.95 gain=0.861 ===
+  n   start    end     dur   words   gen  text
+   1   0.14   5.62   5.48    11   2.3s  साल 1764 में, दक्षिणी फ्रांस का एक छोटा और दूर-दराज़ इलाक़ा
+   2   5.78  10.35   4.57    15   1.9s  किसी ऐसी चीज़ का शिकार बन रहा था, जिसे कोई पहचान नहीं पा रहा था।
+   3  10.51  12.13   1.62     4   0.9s  उसने चरवाहों को मारा।
+   4  12.29  13.79   1.50     4   0.8s  उसने बच्चों को मारा।
+   5  13.95  16.13   2.18     7   1.1s  उसने दिन की रोशनी में हमला किया।
+   6  16.29  20.37   4.08    14   1.8s  जब तक सब ख़त्म हुआ, उसने सौ से ज़्यादा बार हमला कर लिया था।
+   7  20.53  24.26   3.74    13   1.6s  ये है जेवोदाँ के जानवर की सच्ची कहानी — और ये भी कि,
+   8  24.42  26.54   2.11     7   1.0s  ढाई सौ साल से भी ज़्यादा बाद,
+   9  26.70  29.66   2.96    11   1.4s  कोई पक्के से नहीं कह सकता कि वो आख़िर था क्या।
+=== short2_hi  voice=hm_omega lang=hi speed=1.2 cues=9 total=27.06s peak=0.95 gain=0.879 ===
+  n   start    end     dur   words   gen  text
+   1   0.14   5.35   5.21    14   2.2s  ज़िंदा बचे लोगों को, मारी-ज़ान वाले समेत, उसकी लाश देखने के लिए बुलाया गया।
+   2   5.51   7.59   2.08     6   1.2s  उन्होंने उसे ही वो जीव बताया।
+   3   7.75  13.22   5.47    16   2.3s  उस भेड़िये को राजा के पास ले जाया गया, भरवाया गया, और दरबार में दिखाया गया।
+   4  13.38  15.28   1.90     6   1.0s  आंत्वान की जीत का जश्न मना।
+   5  15.44  17.12   1.68     5   0.9s  उन पर कविताएँ लिखी गईं।
+   6  17.28  20.69   3.41    12   1.5s  जेवोदाँ के लोगों को लगा कि डर का साया ख़त्म हो गया।
+   7  20.85  22.30   1.45     4   0.8s  लेकिन ऐसा नहीं था।
+   8  22.46  23.60   1.14     3   0.7s  हमले जारी रहे।
+   9  23.76  26.76   3.00     9   1.4s  लगभग दो साल बाद भी हत्याएँ हो रही थीं।
