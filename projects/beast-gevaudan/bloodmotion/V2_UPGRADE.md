@@ -32,7 +32,7 @@ All v2 artefacts live in `/sdcard/Download/Antigem/projects/beast-gevaudan-blood
 
 ### E. Engineering / quality pipeline
 - Shorts: **30 fps + `portrait-1440p` supersample → Lanczos 1080×1920** single locked encode (`finalize_v2.sh`: H.264 High CRF 18 `veryfast` yuv420p `+faststart`, AAC-LC 192k `-aac_coder fast`, `ebur128=peak=true`, SHA256).
-- Long: 1080p 24 fps (phone CPU budget) with v2 caption emphasis, atmosphere grain, leitmotifs and ambience; same locked encode.
+- Long: 1080p 24 fps (phone CPU budget) with v2 caption emphasis, atmosphere grain, leitmotifs and ambience; same locked encode. Final: 421.083 s, 46.54 MB, −14.2 LUFS, LRA 4.5 LU, TP −2.4 dBFS, 10106 frames in 950.7 s, SHA256 `b0745ea4279bc6a8af40b745d119396616fdc7ed7cdd8a65a70ca715b175e20f`. Scene choreography is deliberately unchanged (4 fps luma diff 49.88 v1 vs 49.88 v2); Short 3 is the v2 gag/rig test bed — selective long-form beat upgrades can follow after you review the contact sheets.
 - `snapshot --review` contact sheets generated for every v2 film (`review-beats.jpg`, `review-phone.jpg`) for visual sign-off.
 
 ## A/B numbers (Short 3 EN)
@@ -49,7 +49,7 @@ All v2 artefacts live in `/sdcard/Download/Antigem/projects/beast-gevaudan-blood
 
 ## Files
 - Sources (committed): `rubber.js`, `gags.js`, `timings.json`, `build_all.py`, `build_films_v2.py`, `film-short3-v2.template.html`, `film-short3-v2/`, `film-short3-hi-v2/`, `film-long-v2/`, `model-sheet/`, `mix_bloodmotion.py`, `finalize_v2.sh`, `qa_v2.py`, `captions/`, `audio/`, `V2_UPGRADE.md`.
-- Deliverables (local only): `v2/final/beast-gevaudan-short3-silver-bullet-en-bloodmotion-v2.mp4`, `v2/final/beast-gevaudan-short3-silver-bullet-hi-bloodmotion-v2.mp4`, `v2/final/character-model-sheet.png`, plus long v2 final MP4 on completion.
+- Deliverables (local only): `v2/final/beast-gevaudan-short3-silver-bullet-en-bloodmotion-v2.mp4`, `v2/final/beast-gevaudan-short3-silver-bullet-hi-bloodmotion-v2.mp4`, `v2/final/beast-gevaudan-long-en-bloodmotion-v2.mp4`, `v2/final/character-model-sheet.png`.
 
 ## Not changed (deliberate / needs your call)
 - Thumbnail A/B, titles, upload cadence and any publishing: untouched; existing `thumb_A`/`thumb_B` still stand and nothing was uploaded.
