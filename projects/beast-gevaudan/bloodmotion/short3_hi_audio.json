@@ -1,0 +1,77 @@
+{
+ "duration": 44.6327,
+ "cuts": [
+  0.0,
+  4.592,
+  12.172,
+  17.523,
+  21.061,
+  25.294,
+  29.092,
+  33.17,
+  37.222,
+  41.533
+ ],
+ "cues": [
+  {
+   "start": 0.14,
+   "end": 4.432,
+   "text": "They say a silver bullet killed the Beast of G\u00e9vaudan.",
+   "n": 1
+  },
+  {
+   "start": 4.592,
+   "end": 12.012,
+   "text": "In June 1767, a local hunter named Jean Chastel shot a large wolf-like animal.",
+   "n": 2
+  },
+  {
+   "start": 12.172,
+   "end": 17.363,
+   "text": "The legend says he prayed to the Virgin Mary before firing,",
+   "n": 3
+  },
+  {
+   "start": 17.523,
+   "end": 20.901,
+   "text": "and that his bullets were made from melted holy medals.",
+   "n": 4
+  },
+  {
+   "start": 21.061,
+   "end": 25.134,
+   "text": "But there is no evidence for it from the 1700s.",
+   "n": 5
+  },
+  {
+   "start": 25.294,
+   "end": 28.932,
+   "text": "The story was written down much later by a local abbot,",
+   "n": 6
+  },
+  {
+   "start": 29.092,
+   "end": 33.01,
+   "text": "and turned into literature by a twentieth-century writer.",
+   "n": 7
+  },
+  {
+   "start": 33.17,
+   "end": 37.062,
+   "text": "A surgeon named Boulanger examined the remains, but they were already incomplete.",
+   "n": 8
+  },
+  {
+   "start": 37.222,
+   "end": 41.373,
+   "text": "His report described a large wolf, or possibly a wolf-dog.",
+   "n": 9
+  },
+  {
+   "start": 41.533,
+   "end": 44.333,
+   "text": "The silver bullet is a legend. The beast is not.",
+   "n": 10
+  }
+ ]
+}

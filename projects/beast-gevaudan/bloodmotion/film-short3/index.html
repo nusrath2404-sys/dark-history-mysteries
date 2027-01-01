@@ -61,7 +61,7 @@ function sc3(g, t, u) { // prayer before firing
   medal(g, 370, 560, 1.65, t);
   hunter(g, 470, 1510, 1.05, t, {gun:false, lookX:-0.5});
   headline(g, 'THE LEGEND SAYS', W/2, 260, 62, t, 0.1, P.goldLt, 'center', '"Oswald", sans-serif');
-  cornerDate(g, W, 150, 'LEGEND');
+  cornerDate(g, W, 150, 'LEGEND', P.ink);
 }
 function sc4(g, t, u) { // melted holy medals -> bullets
   paperBg(g, W, H, t, false);
@@ -77,7 +77,7 @@ function sc4(g, t, u) { // melted holy medals -> bullets
   }
   headline(g, 'MELTED HOLY MEDALS', W/2, 300, 68, t, 0.05, P.rust, 'center', '"Oswald", sans-serif');
   mythStamp(g, W/2, 1400, 1.15, 'UNPROVEN', t);
-  cornerDate(g, W, 150, 'LEGEND');
+  cornerDate(g, W, 150, 'LEGEND', P.ink);
 }
 function sc5(g, t, u) { // NO 1700s evidence — sober archive
   paperBg(g, W, H, t, false);
@@ -91,7 +91,7 @@ function sc6(g, t, u) { // abbot wrote it down later
   rr(g, 80, 1080, 920, 340, 10, P.wood, 7, P.ink);
   abbot(g, 560, 1090, 1.45, t, {lookX:-0.2});
   parchmentCard(g, 150, 490, 780, 520, 'WRITTEN DOWN LATER', ['A local abbot', 'records the story'], t, 0.03);
-  cornerDate(g, W, 150, 'LATER');
+  cornerDate(g, W, 150, 'LATER', P.ink);
 }
 function sc7(g, t, u) { // 20th-century literature
   paperBg(g, W, H, t, false);
@@ -106,7 +106,7 @@ function sc7(g, t, u) { // 20th-century literature
   text(g, 'LITERATURE', 0, 158, 34, P.rust, '"IBM Plex Mono", monospace', 'center', 700);
   g.restore();
   headline(g, 'THEN LITERATURE', W/2, 320, 70, t, 0.05, P.rust, 'center', '"Oswald", sans-serif');
-  cornerDate(g, W, 150, '20TH C.');
+  cornerDate(g, W, 150, '20TH C.', P.ink);
 }
 function sc8(g, t, u) { // Boulanger's examination — respectful, incomplete remains
   paperBg(g, W, H, t, false);
