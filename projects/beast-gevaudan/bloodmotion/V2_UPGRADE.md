@@ -3,7 +3,7 @@
 All v2 artefacts live in `/sdcard/Download/Antigem/projects/beast-gevaudan-bloodmotion/v2/`.
 **No v1 final MP4 was overwritten or deleted. Nothing was published.**
 
-## What changed (all 28 tracks)
+## What changed (code, audio, captions and QA)
 
 ### A. Art direction / world
 - `rubber.js` v2 primitives: `spring()`, `onTwos()`, `arcPoint()`, `camera()` (pan/zoom/roll/shake), `lightWash()`, `contactShadow()`, `grainOverlay()`, `dustPuff()`, `blink()`, `parallaxForest()` (3 depth planes + moon + stars + drifting mist), `imp()` (red devil reaction host), `finalGrade()` (grain + vignette + film borders).
@@ -50,5 +50,10 @@ All v2 artefacts live in `/sdcard/Download/Antigem/projects/beast-gevaudan-blood
 ## Files
 - Sources (committed): `rubber.js`, `gags.js`, `timings.json`, `build_all.py`, `build_films_v2.py`, `film-short3-v2.template.html`, `film-short3-v2/`, `film-short3-hi-v2/`, `film-long-v2/`, `model-sheet/`, `mix_bloodmotion.py`, `finalize_v2.sh`, `qa_v2.py`, `captions/`, `audio/`, `V2_UPGRADE.md`.
 - Deliverables (local only): `v2/final/beast-gevaudan-short3-silver-bullet-en-bloodmotion-v2.mp4`, `v2/final/beast-gevaudan-short3-silver-bullet-hi-bloodmotion-v2.mp4`, `v2/final/character-model-sheet.png`, plus long v2 final MP4 on completion.
+
+## Not changed (deliberate / needs your call)
+- Thumbnail A/B, titles, upload cadence and any publishing: untouched; existing `thumb_A`/`thumb_B` still stand and nothing was uploaded.
+- Real licensed SFX recordings: hook ready (`--accents`), no external files downloaded, since the channel's code-only rule forbids external assets unless you supply licensed WAVs.
+- Old v1 final MP4s and deleted short folders: untouched / not restored.
 
 Skill by @virexoai
