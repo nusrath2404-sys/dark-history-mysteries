@@ -120,7 +120,11 @@ def main():
     a = ap.parse_args()
 
     os.makedirs(a.outdir, exist_ok=True)
-    names = ["short1_en", "short2_en", "short1_hi", "short2_hi"]
+    import glob, re
+    files = sorted(glob.glob(os.path.join(a.cues_dir, "short*_*.json")),
+                   key=lambda p: (int(re.search(r"short(\d+)", os.path.basename(p)).group(1)),
+                                  os.path.basename(p)))
+    names = [os.path.splitext(os.path.basename(p))[0] for p in files]
     if a.only != "all":
         names = [n for n in names if n.endswith("_" + a.only)]
     k = Kokoro(MODEL, VOICES)
