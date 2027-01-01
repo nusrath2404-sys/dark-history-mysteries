@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Short 3 — Silver Bullet Myth · Beast of Gévaudan</title>
+<style>
+html,body{margin:0;background:#161c30;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:0;top:0;white-space:pre;line-height:1.05;color:#fbf4e2;font:700 40px "Inter", "Oswald", "Playfair Display", "IBM Plex Mono", sans-serif;pointer-events:none;z-index:2}
+#caption{position:absolute;left:56px;bottom:130px;width:968px;box-sizing:border-box;padding:18px 28px;background:rgba(16,20,34,0.94);border:4px solid #d9a94f;border-radius:18px;color:#fbf4e2;font:700 44px "Inter",sans-serif;text-align:center;line-height:1.22;pointer-events:none;z-index:3}
+</style>
+<script src="gsap.min.js"></script>
+<script src="rubber.js"></script>
+</head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="34.11" data-width="1080" data-height="1920" data-fps="24">
+  <canvas id="stage" width="1080" height="1920" data-start="0" data-duration="34.11" data-track-index="0"></canvas>
+  <div id="words" data-start="0" data-duration="34.11" data-track-index="1" style="position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;z-index:10"><div id="caption" style="display:none"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div></div>
+  <audio src="final_audio.wav" data-start="0" data-duration="34.11" data-track-index="5" data-volume="1"></audio>
+</div>
+<script>
+'use strict';
+var W = 1080, H = 1920, DUR = 34.11;
+var CUES = [
+  {a:0.00, b:2.92, t:"They say a silver bullet killed the Beast of Gévaudan."},
+  {a:2.92, b:8.98, t:"In June 1767, a local hunter named Jean Chastel shot a large wolf-like animal."},
+  {a:8.98, b:12.05, t:"The legend says he prayed to the Virgin Mary before firing,"},
+  {a:12.05, b:14.86, t:"and that his bullets were made from melted holy medals."},
+  {a:14.86, b:18.27, t:"But there is no evidence for it from the 1700s."},
+  {a:18.27, b:21.12, t:"The story was written down much later by a local abbot,"},
+  {a:21.12, b:23.92, t:"and turned into literature by a twentieth-century writer."},
+  {a:23.92, b:28.00, t:"A surgeon named Boulanger examined the remains, but they were already incomplete."},
+  {a:28.00, b:31.38, t:"His report described a large wolf, or possibly a wolf-dog."},
+  {a:31.38, b:34.11, t:"The silver bullet is a legend. The beast is not."}
+];
+
+function sc1(g, t, u) { // HOOK: silver bullet + looming beast shadow
+  paperBg(g, W, H, t, true);
+  forest(g, W, H, t, true, 1520);
+  g.save(); g.globalAlpha = 0.55 + 0.12 * Math.sin(t * 3);
+  beast(g, 770, 1510, 1.25, t, {flip:true, crouch:0.4});
+  g.restore();
+  starburst(g, 470, 690, 420, t, 20);
+  bullet(g, 470, 690, 2.05, t, false);
+  headline(g, 'SILVER BULLET?', W/2, 380, 112, t, 0.05, P.goldLt, 'center', '"Oswald", sans-serif');
+  headline(g, 'GÉVAUDAN · 1767', W/2, 990, 40, t, 0.25, P.cream, 'center', '"IBM Plex Mono", monospace');
+  cornerDate(g, W, 150, '1767');
+}
+function sc2(g, t, u) { // JUNE 1767 — Jean Chastel & the large wolf-like animal
+  forest(g, W, H, t, true, 1520);
+  g.save(); g.globalAlpha = 0.16; speedLines(g, W, 980, t, P.ice); g.restore();
+  beast(g, 790, 1510, 1.02 + 0.06 * easeOut(seg(u, 0, 1.4)), t, {flip:true, walk:true});
+  hunter(g, 280, 1520, 1.12, t, {aim:seg(u, 1.0, 2.8), lookX:0.7});
+  rr(g, 62, 310, 520, 96, 12, P.ink2, 5, P.gold);
+  text(g, 'JUNE 1767', 322, 374, 56, P.goldLt, '"Oswald", sans-serif', 'center', 800);
+  text(g, 'JEAN CHASTEL · LOCAL HUNTER', W/2, 470, 28, P.cream, '"IBM Plex Mono", monospace', 'center', 700);
+  cornerDate(g, W, 150, '1767');
+}
+function sc3(g, t, u) { // prayer before firing
+  paperBg(g, W, H, t, true);
+  church(g, W*0.76, 1440, 1.15, true);
+  starburst(g, 370, 580, 300, t, 14);
+  medal(g, 370, 560, 1.65, t);
+  hunter(g, 470, 1510, 1.05, t, {gun:false, lookX:-0.5});
+  headline(g, 'THE LEGEND SAYS', W/2, 260, 62, t, 0.1, P.goldLt, 'center', '"Oswald", sans-serif');
+  cornerDate(g, W, 150, 'LEGEND');
+}
+function sc4(g, t, u) { // melted holy medals -> bullets
+  paperBg(g, W, H, t, false);
+  rr(g, 90, 420, 900, 840, 18, P.cream, 7, P.ink);
+  medal(g, W/2, 690, 2.1, t);
+  var melt = seg(u, 1.1, 2.3);
+  if (melt > 0.01) {
+    g.save(); g.globalAlpha = melt;
+    bullet(g, 350, 1080, 1.25, t, false);
+    bullet(g, 540, 1120, 1.25, t+0.4, false);
+    bullet(g, 730, 1080, 1.25, t+0.8, false);
+    g.restore();
+  }
+  headline(g, 'MELTED HOLY MEDALS', W/2, 300, 68, t, 0.05, P.rust, 'center', '"Oswald", sans-serif');
+  mythStamp(g, W/2, 1400, 1.15, 'UNPROVEN', t);
+  cornerDate(g, W, 150, 'LEGEND');
+}
+function sc5(g, t, u) { // NO 1700s evidence — sober archive
+  paperBg(g, W, H, t, false);
+  parchmentCard(g, 110, 430, 860, 880, '18TH-CENTURY RECORDS',
+    ['No mention of silver', 'or melted medals', 'in any 1700s source', '', 'The tale appears later'], t, -0.02);
+  headline(g, 'NO 1700s EVIDENCE', W/2, 320, 74, t, 0.05, P.rust, 'center', '"Oswald", sans-serif');
+  cornerDate(g, W, 150, 'ARCHIVE', P.ink);
+}
+function sc6(g, t, u) { // abbot wrote it down later
+  paperBg(g, W, H, t, false);
+  rr(g, 80, 1080, 920, 340, 10, P.wood, 7, P.ink);
+  abbot(g, 560, 1090, 1.45, t, {lookX:-0.2});
+  parchmentCard(g, 150, 490, 780, 520, 'WRITTEN DOWN LATER', ['A local abbot', 'records the story'], t, 0.03);
+  cornerDate(g, W, 150, 'LATER');
+}
+function sc7(g, t, u) { // 20th-century literature
+  paperBg(g, W, H, t, false);
+  starburst(g, W/2, 870, 420, t, 18);
+  g.save(); g.translate(W/2, 900); g.rotate(-0.06);
+  rr(g, -300, -390, 600, 780, 12, P.rust, 8, P.ink);
+  rr(g, -265, -355, 530, 710, 6, P.paper, 4, P.gold);
+  text(g, 'THE BEAST', 0, -120, 74, P.ink, '"Playfair Display", serif', 'center', 900);
+  text(g, 'OF GÉVAUDAN', 0, -30, 60, P.ink, '"Playfair Display", serif', 'center', 900);
+  line(g, -180, 30, 180, 30, 4, P.rust);
+  text(g, '20TH-CENTURY', 0, 110, 34, P.rust, '"IBM Plex Mono", monospace', 'center', 700);
+  text(g, 'LITERATURE', 0, 158, 34, P.rust, '"IBM Plex Mono", monospace', 'center', 700);
+  g.restore();
+  headline(g, 'THEN LITERATURE', W/2, 320, 70, t, 0.05, P.rust, 'center', '"Oswald", sans-serif');
+  cornerDate(g, W, 150, '20TH C.');
+}
+function sc8(g, t, u) { // Boulanger's examination — respectful, incomplete remains
+  paperBg(g, W, H, t, false);
+  surgeon(g, 280, 1470, 1.05, t);
+  parchmentCard(g, 430, 520, 560, 740, 'BOULANGER', ['Surgeon', 'examined', 'incomplete', 'remains'], t, 0.02);
+  // partial wolf outline, dashed where missing (no gore)
+  g.save(); g.setLineDash([18, 14]); stroke(g, 6, P.ink2);
+  g.beginPath(); g.ellipse(300, 990, 150, 90, -0.15, 0, Math.PI * 1.55); g.stroke();
+  g.restore();
+  headline(g, 'INCOMPLETE REMAINS', W/2, 330, 62, t, 0.05, P.ink, 'center', '"Oswald", sans-serif');
+  cornerDate(g, W, 150, 'REPORT', P.ink);
+}
+function sc9(g, t, u) { // large wolf or wolf-dog
+  paperBg(g, W, H, t, false);
+  line(g, W/2, 520, W/2, 1360, 5, P.goldDk);
+  g.save(); g.globalAlpha = 0.92;
+  beast(g, 300, 1300, 0.72, t, {flip:false});
+  beast(g, 790, 1300, 0.72, t, {flip:true});
+  g.restore();
+  headline(g, 'WOLF', 300, 490, 74, t, 0.05, P.ink, 'center', '"Oswald", sans-serif');
+  headline(g, 'WOLF-DOG?', 790, 490, 74, t, 0.2, P.rust, 'center', '"Oswald", sans-serif');
+  questionMark(g, 790, 380, 0.7, 0.15, P.rust);
+  cornerDate(g, W, 150, 'REPORT', P.ink);
+}
+function sc10(g, t, u) { // PAYOFF + loop hook: silver bullet fades, beast stays
+  paperBg(g, W, H, t, true);
+  forest(g, W, H, t, true, 1520);
+  var fade = 1 - seg(u, 0, 1.4);
+  if (fade > 0.01) {
+    g.save(); g.globalAlpha = fade;
+    bullet(g, 470, 690, 2.05, t, false);
+    g.restore();
+  }
+  beast(g, 660, 1510, 1.12, t, {flip:true, crouch:0.25});
+  headline(g, 'A LEGEND.', W/2, 380, 106, t, 0.05, P.goldLt, 'center', '"Oswald", sans-serif');
+  headline(g, 'A REAL BEAST.', W/2, 520, 84, t, 0.30, P.cream, 'center', '"Oswald", sans-serif');
+  // loop echo: last 0.35 s brings the hook glint back at the same spot
+  var loop = seg(u, 2.35, 2.72);
+  if (loop > 0.01) {
+    g.save(); g.globalAlpha = loop;
+    starburst(g, 470, 690, 420, t, 20);
+    bullet(g, 470, 690, 2.05, t, false);
+    g.restore();
+  }
+  cornerDate(g, W, 150, '1767');
+}
+var SCENES = [sc1, sc2, sc3, sc4, sc5, sc6, sc7, sc8, sc9, sc10];
+
+function wipe(g, t, cut) {
+  var p = seg(t, cut - 0.16, cut + 0.16);
+  if (p <= 0 || p >= 1) return;
+  g.save(); g.fillStyle = P.ink;
+  var x = -W + p * (W * 2);
+  g.beginPath(); g.moveTo(x - 220, 0); g.lineTo(x + 160, 0);
+  g.lineTo(x - 60, H); g.lineTo(x - 440, H); g.closePath(); g.fill();
+  g.restore();
+}
+
+var STAGE_CTX = document.getElementById('stage').getContext('2d');
+installTextLayer(STAGE_CTX, document.getElementById('words'));
+
+function frame(t) {
+  var g = STAGE_CTX;
+  beginText();
+  var idx = 0;
+  for (var i = 0; i < CUES.length; i++) if (t >= CUES[i].a) idx = i;
+  var c = CUES[idx], u = Math.max(0, t - c.a);
+  SCENES[idx](g, t, u);
+  if (idx > 0) wipe(g, t, c.a);
+  vignette(g, W, H, 0.34);
+  filmBorders(g, W, H, t);
+  headerBug(g, W, t);
+  var cap = '';
+  for (var j = 0; j < CUES.length; j++) {
+    if (t >= CUES[j].a + 0.10 && t <= CUES[j].b - 0.06) { cap = CUES[j].t; break; }
+  }
+  captionBar(g, W, H, cap, 44);
+  flushText();
+}
+var clock = {t: 0};
+var tl = gsap.timeline({paused: true});
+tl.to(clock, {t: DUR, duration: DUR, ease: 'none', onUpdate: function () { frame(clock.t); }}, 0);
+frame(0);
+window.__timelines = {main: tl};
+</script>
+</body></html>
