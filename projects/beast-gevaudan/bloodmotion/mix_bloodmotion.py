@@ -208,23 +208,40 @@ def make_sfx(N, cues, cuts, mode):
 
 
 def true_peak(x):
-    return float(np.max(np.abs(resample_poly(x, 4, 1))))
+    """Chunked 4x-oversampled true peak (constant memory for long films)."""
+    step = 1 << 18
+    ov = 64
+    peak = 0.0
+    for s in range(0, len(x), step):
+        lo, hi = max(0, s - ov), min(len(x), s + step + ov)
+        seg = resample_poly(x[lo:hi], 4, 1)
+        peak = max(peak, float(np.max(np.abs(seg))))
+    return peak
 
 
 def tp_limit(x, ceil, win_ms=4.0, iters=4):
+    """Chunked 4x-oversampled lookahead limiter — constant memory."""
+    x = x.astype(np.float32)
     win4 = int(win_ms * SR * 4 / 1000) | 1
+    step = 1 << 18
+    ov = int(win_ms * SR / 1000) + 512
     for _ in range(iters):
-        x4 = resample_poly(x, 4, 1)
-        e4 = maximum_filter1d(np.abs(x4), size=win4, mode="nearest")
-        if e4.max() <= ceil:
-            break
-        g4 = np.minimum(1.0, ceil / np.maximum(e4, 1e-9))
-        g4 = uniform_filter1d(g4, size=win4, mode="nearest")
-        g = np.minimum(resample_poly(g4, 1, 4)[:len(x)], 1.0)
-        x = x * g
-        sp = np.max(np.abs(x))
+        gain = np.ones(len(x), dtype=np.float32)
+        for s in range(0, len(x), step):
+            lo, hi = max(0, s - ov), min(len(x), s + step + ov)
+            seg4 = resample_poly(x[lo:hi].astype(np.float64), 4, 1).astype(np.float32)
+            e4 = maximum_filter1d(np.abs(seg4), size=win4, mode="nearest")
+            g4 = np.minimum(1.0, ceil / np.maximum(e4, 1e-9))
+            g4 = uniform_filter1d(g4, size=win4, mode="nearest")
+            g = np.clip(resample_poly(g4, 1, 4)[:hi - lo], 0, 1).astype(np.float32)
+            end = min(len(x), s + step)
+            gain[s:end] = np.minimum(gain[s:end], g[s - lo:end - lo])
+        x *= gain
+        sp = float(np.max(np.abs(x)))
         if sp > ceil:
             x *= ceil / sp
+        if sp <= ceil * 0.999:
+            break
     return x
 
 
