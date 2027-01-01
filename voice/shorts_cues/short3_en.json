@@ -1,0 +1,22 @@
+{
+ "slug": "short3_en",
+ "short": 3,
+ "lang": "en-us",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "lead": 0.14,
+ "gap": 0.16,
+ "tail": 0.3,
+ "cues": [
+  "They say a silver bullet killed the Beast of Gévaudan.",
+  "In June 1767, a local hunter named Jean Chastel shot a large wolf-like animal.",
+  "The legend says he prayed to the Virgin Mary before firing,",
+  "and that his bullets were made from melted holy medals.",
+  "But there is no evidence for it from the 1700s.",
+  "The story was written down much later by a local abbot,",
+  "and turned into literature by a twentieth-century writer.",
+  "A surgeon named Boulanger examined the remains, but they were already incomplete.",
+  "His report described a large wolf, or possibly a wolf-dog.",
+  "The silver bullet is a legend. The beast is not."
+ ]
+}
