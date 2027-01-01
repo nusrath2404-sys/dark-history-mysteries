@@ -317,7 +317,7 @@ function speechBubble(ctx, x, y, w, h, txt, t, tailX) {
 function peasant(ctx, x, y, sc, t, o) {
   o = o || {};
   var bob = wob(t, o.fast ? 15 : 4.5, o.ph || 0, o.fast ? 9 : 3);
-  ctx.save(); ctx.translate(x, y + bob); ctx.scale(sc, sc);
+  ctx.save(); ctx.translate(x, y + bob); ctx.scale(sc * (o.sx || 1), sc * (o.sy || 1));
   var lean = o.lean || 0;
   ctx.rotate(lean);
   hoseLeg(ctx, -22, -110, -34 - lean * 40, -55, -40, -6, 20, P.robe, -1);
@@ -362,7 +362,7 @@ function peasant(ctx, x, y, sc, t, o) {
 function hunter(ctx, x, y, sc, t, o) {
   o = o || {};
   var bob = wob(t, 3.4, o.ph || 0, 3);
-  ctx.save(); ctx.translate(x, y + bob); ctx.scale(o.flip ? -sc : sc, sc);
+  ctx.save(); ctx.translate(x, y + bob); ctx.scale((o.flip ? -sc : sc) * (o.sx || 1), sc * (o.sy || 1));
   hoseLeg(ctx, -22, -118, -30, -60, -36, -6, 21, P.teal, -1);
   hoseLeg(ctx, 22, -118, 34, -60, 40, -6, 21, P.teal, 1);
   // long coat
@@ -409,7 +409,7 @@ function beast(ctx, x, y, sc, t, o) {
   o = o || {};
   var step = o.walk ? Math.sin(t * 8) : Math.sin(t * 2.4) * 0.25;
   var bob = wob(t, o.walk ? 8 : 3, 0, o.walk ? 10 : 4);
-  ctx.save(); ctx.translate(x, y + bob); ctx.scale(o.flip ? -sc : sc, sc);
+  ctx.save(); ctx.translate(x, y + bob); ctx.scale((o.flip ? -sc : sc) * (o.sx || 1), sc * (o.sy || 1));
   var crouch = o.crouch || 0;
   // tail
   qline(ctx, -108, -175 + crouch * 20, -210 + wob(t, 5, 0, 16), -205 + crouch * 30, -232, -276 + wob(t, 5, 0, 28), 34, P.ink);
@@ -674,4 +674,195 @@ function mythStamp(ctx, x, y, sc, txt, t) {
   rr(ctx, -130, -46, 260, 92, 8, 'rgba(176,81,47,0.10)', 6, P.rust);
   text(ctx, txt, 0, 16, 42, P.rust, '"Oswald", sans-serif', 'center', 900);
   ctx.restore();
+}
+
+/* ============================ v2 ANIMATION PRIMITIVES ============================
+   All state-free, deterministic functions of t. Built for Tom & Jerry-style
+   squash, camera, lighting, follow-through and stage depth. */
+
+/* Closed-form damped spring: 0 at t<=0, overshoots then settles at 1. */
+function spring(t, k, damp) {
+  if (t <= 0) return 0;
+  var w = k || 12, z = damp === undefined ? 0.45 : damp;
+  var wd = w * Math.sqrt(Math.max(0.01, 1 - z * z));
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+/* Held "on twos" time for classic cartoon snapping. */
+function onTwos(t, fps) { return Math.floor(t * (fps || 12)) / (fps || 12); }
+/* Quadratic Bezier point for motion arcs. */
+function arcPoint(p0, c, p1, p) {
+  var q = 1 - p;
+  return [q * q * p0[0] + 2 * q * p * c[0] + p * p * p1[0],
+          q * q * p0[1] + 2 * q * p * c[1] + p * p * p1[1]];
+}
+/* Camera transform: pan, zoom, subtle roll and deterministic shake.
+   Call g.restore() after drawing the scene. */
+function camera(g, W, H, c) {
+  c = c || {};
+  g.save();
+  var sh = c.shake || 0;
+  var dx = sh ? wob(c.t || 0, 37, 1.3, sh) : 0;
+  var dy = sh ? wob(c.t || 0, 43, 2.7, sh * 0.7) : 0;
+  g.translate(W / 2 + (c.panX || 0) + dx, H / 2 + (c.panY || 0) + dy);
+  g.rotate(c.roll || 0);
+  var z = c.zoom || 1;
+  g.scale(z, z);
+  g.translate(-W / 2, -H / 2);
+}
+/* Scripted lighting wash (lantern, moon, fire glow). */
+function lightWash(g, W, H, x, y, r, col, alpha) {
+  var gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, col || 'rgba(240,205,126,0.32)');
+  gr.addColorStop(0.55, col ? col.replace(/[\d.]+\)$/, '0.10)') : 'rgba(240,205,126,0.10)');
+  gr.addColorStop(1, 'rgba(240,205,126,0)');
+  g.save(); g.globalAlpha = alpha === undefined ? 1 : alpha;
+  g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
+}
+/* Ground contact shadow so figures never float. */
+function contactShadow(g, x, y, rx, alpha) {
+  g.save(); g.globalAlpha = alpha === undefined ? 0.34 : alpha;
+  ell(g, x, y, rx, Math.max(9, rx * 0.17), 0, 'rgba(36,29,22,0.9)', 0);
+  g.restore();
+}
+/* Seeded deterministic paper grain + subtle film weave (no frame state). */
+function grainOverlay(g, W, H, t, seed, alpha) {
+  var r = rng(seed || 909);
+  g.save(); g.globalAlpha = alpha === undefined ? 0.07 : alpha;
+  for (var i = 0; i < 110; i++) {
+    var x = (r() * W + wob(t, 0.7, i, 2)) % W;
+    var y = (r() * H + wob(t, 0.5, i + 3, 2)) % H;
+    g.fillStyle = i % 3 ? P.ink : P.cream;
+    g.fillRect(x, y, 1.5 + r() * 2.2, 1.5 + r() * 2.2);
+  }
+  g.restore();
+}
+/* Expanding dust / smoke puff at a footfall or slam. */
+function dustPuff(g, x, y, t, t0, n, sc) {
+  var p = seg(t, t0, t0 + 0.42);
+  if (p <= 0 || p >= 1) return;
+  var r = rng(Math.round((t0 + 1) * 100));
+  g.save(); g.globalAlpha = (1 - easeIn(p)) * 0.55;
+  for (var i = 0; i < (n || 5); i++) {
+    var a = -Math.PI + (i / Math.max(1, (n || 5) - 1)) * Math.PI;
+    var d = (32 + r() * 48) * easeOut(p) * (sc || 1);
+    ell(g, x + Math.cos(a) * d, y - Math.abs(Math.sin(a)) * d * 0.6 - p * 18,
+        (14 + r() * 16) * (0.6 + p) * (sc || 1), (10 + r() * 12) * (0.6 + p) * (sc || 1),
+        0, P.mist, 2, P.ink2);
+  }
+  g.restore();
+}
+/* Deterministic blink factor: 0 open, 1 closed, brief at seeded moments. */
+function blink(t, seed) {
+  var period = 3.1 + hash(seed || 7) * 1.4;
+  var ph = (t + hash((seed || 7) + 19) * period) % period;
+  return ph < 0.11 ? Math.sin(Math.PI * ph / 0.11) : 0;
+}
+/* Parallax forest with three depth planes (far mist, mid trees, near trunks). */
+function parallaxForest(g, W, H, t, night, ground, panX) {
+  var gy = ground || H * 0.81;
+  var px = panX || 0;
+  g.save();
+  var gr = g.createLinearGradient(0, 0, 0, gy);
+  if (night) { gr.addColorStop(0, P.navy); gr.addColorStop(1, P.wall2); }
+  else { gr.addColorStop(0, '#e0d3b3'); gr.addColorStop(1, P.paper); }
+  g.fillStyle = gr; g.fillRect(0, 0, W, gy);
+  if (night) {
+    g.save(); g.globalAlpha = 0.85;
+    ell(g, W * 0.78 - px * 0.05, H * 0.16, 62, 62, 0, P.goldLt, 4, P.goldDk);
+    ell(g, W * 0.80 - px * 0.05, H * 0.15, 52, 52, 0, P.navy, 0);
+    g.restore();
+    var sr = rng(23);
+    for (var s = 0; s < 34; s++) ell(g, (sr() * W - px * 0.03 + W) % W, sr() * gy * 0.65, 1.5 + sr() * 2, 1.5 + sr() * 2, 0, P.cream, 0);
+  }
+  // far plane: washed-out ridges
+  g.save(); g.globalAlpha = night ? 0.35 : 0.45;
+  g.beginPath(); g.moveTo(0, gy);
+  for (var x = 0; x <= W; x += 32) g.lineTo(x, gy - 120 - 42 * Math.sin((x + px * 0.12) * 0.004));
+  g.lineTo(W, gy); g.closePath(); g.fillStyle = night ? P.wall2 : P.paperDk; g.fill();
+  g.restore();
+  // mid plane: tree row
+  var r = rng(404);
+  for (var i = 0; i < 12; i++) {
+    var tx = ((i / 11) * (W + 180) - 90 - px * 0.35 + wob(t, 0.35, i, 3) + W * 3) % (W + 180) - 90;
+    var sc = (W > 1200 ? 0.86 : 0.62) * (0.6 + r() * 0.65);
+    tree(g, tx, gy + 8, sc, night);
+  }
+  // ground mist
+  g.save(); g.globalAlpha = night ? 0.24 : 0.30;
+  for (var m = 0; m < 5; m++) {
+    var mx = ((m * 420 + t * 18 - px * 0.6) % (W + 500) + (W + 500)) % (W + 500) - 250;
+    ell(g, mx, gy - 24 + Math.sin(t + m) * 8, 210, 32, 0, night ? P.ice : P.cream, 0);
+  }
+  g.restore();
+  g.fillStyle = night ? P.wall2 : P.paperDk; g.fillRect(0, gy, W, H - gy);
+  line(g, 0, gy, W, gy, 8, P.ink);
+  // near plane: two foreground trunks for depth
+  g.save(); g.globalAlpha = 0.92;
+  rr(g, -30 - px * 0.9, gy - 720, 56, 760, 6, P.ink2, 5, P.ink);
+  rr(g, W - 26 - px * 0.9, gy - 620, 48, 660, 6, P.ink2, 5, P.ink);
+  g.restore();
+  g.restore();
+}
+
+/* Original red devil imp — reaction host for non-tragedy beats only. */
+function imp(g, x, y, sc, t, o) {
+  o = o || {};
+  var bounce = wob(t, o.fast ? 12 : 5, o.ph || 0, o.fast ? 14 : 6);
+  var sl = typeof impactSquash === 'function' ? impactSquash(t, o.hit || -99, 0.22) : {sx: 1, sy: 1};
+  g.save(); g.translate(x, y + bounce); g.scale((o.flip ? -sc : sc) * sl.sx, sc * sl.sy);
+  // tail with follow-through
+  qline(g, -38, -110, -110 + wob(t - 0.12, 6, 0, 16), -160 + wob(t - 0.12, 5, 1, 14),
+        -118 + wob(t - 0.22, 5, 2, 26), -230 + wob(t - 0.22, 5, 3, 18), 13, P.red);
+  poly(g, [[-118 + wob(t - 0.22, 5, 2, 26), -230 + wob(t - 0.22, 5, 3, 18)],
+          [-152 + wob(t - 0.22, 5, 2, 26), -234 + wob(t - 0.22, 5, 3, 18)],
+          [-126 + wob(t - 0.22, 5, 2, 26), -204 + wob(t - 0.22, 5, 3, 18)]], P.red, 5, P.ink);
+  // hose legs + boots
+  hoseLeg(g, -22, -96, -30 + wob(t, 7, 0, 8), -48, -36, -6, 15, P.red, -1);
+  hoseLeg(g, 22, -96, 30 - wob(t, 7, 0, 8), -48, 36, -6, 15, P.red, 1);
+  // round body
+  ell(g, 0, -156, 56, 66, 0, P.red, 7, P.ink);
+  ell(g, 0, -138, 32, 38, 0, P.rustLt, 0);
+  // arms
+  hoseArm(g, -48, -178, -90, -152 - (o.cheer || 0) * 50, -100, -110 - (o.cheer || 0) * 90, 13, P.red, -0.7);
+  hoseArm(g, 48, -178, 90, -152 - (o.cheer || 0) * 50, 100, -110 - (o.cheer || 0) * 90, 13, P.red, 0.7);
+  // head + horns
+  ell(g, 0, -264, 50, 52, 0, P.red, 7, P.ink);
+  poly(g, [[-42, -296], [-66, -366], [-16, -312]], P.gold, 6, P.ink);
+  poly(g, [[42, -296], [66, -366], [16, -312]], P.gold, 6, P.ink);
+  // pie eyes with blink
+  var bl = blink(t, o.seed || 3);
+  if (bl > 0.7) { line(g, -30, -268, -10, -268, 5, P.ink); line(g, 10, -268, 30, -268, 5, P.ink); }
+  else {
+    pieEye(g, -19, -270, 12 * (1 - bl * 0.8), o.lookX || 0, o.lookY || 0, !!(o.wide));
+    pieEye(g, 19, -270, 12 * (1 - bl * 0.8), o.lookX || 0, o.lookY || 0, !!(o.wide));
+  }
+  qline(g, -30, -292, -18, -298, -6, -290, 4, P.ink);
+  qline(g, 6, -290, 18, -298, 30, -292, 4, P.ink);
+  if (o.gasp) ell(g, 0, -232, 11, 15, 0, P.ink, 0);
+  else qline(g, -20, -230, 0, -216, 20, -232, 5, P.cream);
+  g.restore();
+}
+
+/* Word-emphasis caption bar: key words glow gold, rest cream. HTML-escaped. */
+function captionBarV2(g, W, H, str, size, emphasis) {
+  var box = document.getElementById('caption');
+  if (!box) return;
+  if (!str) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  box.style.fontSize = (size || 44) + 'px';
+  var words = String(str).split(' ');
+  var keys = (emphasis || []).map(function (s) { return String(s).toLowerCase().replace(/[^a-z0-9']/g, ''); });
+  var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var html = words.map(function (w) {
+    var bare = w.toLowerCase().replace(/[^a-z0-9']/g, '');
+    return keys.indexOf(bare) >= 0 ? '<em>' + esc(w) + '</em>' : esc(w);
+  }).join(' ');
+  box.innerHTML = html;
+}
+
+/* Final grade pass: subtle grain + vignette + film gate borders. */
+function finalGrade(g, W, H, t, seed) {
+  grainOverlay(g, W, H, t, seed || 909, 0.06);
+  vignette(g, W, H, 0.32);
+  filmBorders(g, W, H, t);
 }

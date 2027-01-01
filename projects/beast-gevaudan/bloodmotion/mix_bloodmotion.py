@@ -121,8 +121,41 @@ def sfx_shot(buf, t, r, amp=0.48):
     add(buf, t, tone(78, 0.45, 0.12, amp * 0.55))
 
 
+def make_ambience(N, mode):
+    """Deterministic low-level bed: night wind + distant forest crickets."""
+    r = rng(4411)
+    x = np.convolve(r.standard_normal(N), np.ones(240) / 240, mode="same")
+    tt = np.arange(N) / SR
+    swell = 0.55 + 0.45 * np.sin(2 * np.pi * tt / (11.0 if mode == "long" else 6.0))
+    out = x * 0.14 * swell
+    t = 0.7
+    while t < N / SR:
+        for k in range(3):
+            add(out, t + k * 0.07, tone(3850 + 90 * k, 0.055, 0.018, 0.010, (1.0,)))
+        t += 1.4
+    return out
+
+
+def motif_brass(buf, t, root, amp=0.10):
+    """Hunter leitmotif: low muted brass triad."""
+    for i, k in enumerate((1.0, 1.25, 1.5)):
+        add(buf, t + i * 0.19, tone(root * k, 0.65, 0.26, amp, (1.0, 0.38, 0.15)))
+
+
+def motif_beast(buf, t, amp=0.12):
+    """Beast leitmotif: sub-drone + rising minor second."""
+    add(buf, t, tone(55.0, 1.5, 0.65, amp, (1.0, 0.30, 0.10)))
+    add(buf, t + 0.35, tone(58.27, 1.2, 0.55, amp * 0.8, (1.0, 0.22, 0.06)))
+
+
+def motif_imp(buf, t, amp=0.08):
+    """Devil-imp pizzicato tag (non-tragedy beats only)."""
+    for i, f in enumerate((392.0, 466.16, 587.33, 466.16)):
+        add(buf, t + i * 0.13, pluck(f, 0.30, amp))
+
+
 def make_music(N, cuts, mode):
-    """Dark-history 1930s rubber-hose stride bed, 96 BPM, D minor -> A minor."""
+    """Dark-history 1930s rubber-hose stride bed + leitmotifs + ambience."""
     r = rng(1767)
     out = np.zeros(N)
     beat = 60.0 / 96.0
@@ -155,6 +188,54 @@ def make_music(N, cuts, mode):
             add(out, t, noise_hit(0.14, 0.038, 0.055, r, 4))
         t += beat
         step += 1
+    # character leitmotifs anchored to real chapter/cue windows
+    edges = ([(cuts[i], cuts[i + 1]) for i in range(len(cuts) - 1)]
+             if cuts and isinstance(cuts[0], (int, float)) else cuts) or []
+    if mode == "long":
+        for i, (a, b) in enumerate(edges):
+            if i in (0, 2, 4):
+                motif_beast(out, max(0.0, a + 0.15), 0.11)
+            if i in (5, 6):
+                motif_brass(out, max(0.0, a + 0.25), 146.83, 0.09)
+            if i == 8:
+                motif_imp(out, max(0.0, b - 2.2), 0.07)
+    else:
+        for a, b in edges[:3]:
+            motif_beast(out, max(0.0, a + 0.1), 0.09)
+        if edges:
+            motif_brass(out, min(N / SR - 1.5, edges[1][0] + 0.2), 146.83, 0.08)
+    out += make_ambience(N, mode) * 0.55
+    return out
+
+
+def load_accents(N, manifest_path, log_path=None):
+    """Optional real licensed WAV accents: manifest = [{time, file, gain}, ...]."""
+    out = np.zeros(N)
+    if not manifest_path or not os.path.exists(manifest_path):
+        return out
+    cfg = json.load(open(manifest_path, encoding="utf-8"))
+    base = os.path.dirname(os.path.abspath(manifest_path))
+    used = []
+    for c in cfg if isinstance(cfg, list) else cfg.get("accents", []):
+        p = os.path.join(base, c["file"])
+        if not os.path.exists(p):
+            continue
+        v, vsr = sf.read(p)
+        if v.ndim > 1:
+            v = v.mean(axis=1)
+        if vsr != SR:
+            from math import gcd
+            g = gcd(vsr, SR)
+            v = resample_poly(v, SR // g, vsr // g)
+        v = v.astype(np.float64)
+        pk = np.max(np.abs(v)) + 1e-9
+        v = v / pk * float(c.get("gain", 0.25))
+        add(out, float(c["time"]), v)
+        used.append("%s @ %.3fs gain %.3f" % (c["file"], float(c["time"]), float(c.get("gain", 0.25))))
+    if log_path is not None:
+        with open(log_path, "w", encoding="utf-8") as f:
+            f.write("# Real SFX accents used (see SOURCES.md in the accent directory)\n")
+            f.write("\n".join(used) + ("\n" if used else "(none)\n"))
     return out
 
 
@@ -262,6 +343,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--cues", required=True)
     ap.add_argument("--mode", default="short", choices=["short", "long"])
+    ap.add_argument("--accents", default="", help="Optional JSON manifest of licensed real WAV SFX accents")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     voice = read_voice(a.voice)
@@ -271,6 +353,10 @@ def main():
     cues = [(c["n"], c["start"], c["end"], c["text"]) for c in cfg["cues"]] if cfg.get("cues") else []
     music = make_music(N, cuts, a.mode)
     sfx = make_sfx(N, cues, cuts, a.mode)
+    accents = load_accents(N, a.accents, os.path.join(a.out, "ACCENTS_USED.txt"))
+    if accents.any():
+        sfx += accents * 0.75
+        print("real SFX accents loaded", flush=True)
 
     kv = int(0.02 * SR)
     venv = np.convolve(np.abs(voice), np.ones(kv) / kv, mode="same")

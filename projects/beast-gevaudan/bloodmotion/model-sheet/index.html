@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DHM Rubber-Hose v2 — Character Model Sheet</title>
+<style>
+html,body{margin:0;background:#161c30;overflow:hidden}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:0;top:0;white-space:pre;line-height:1.05;color:#fbf4e2;font:700 40px "Inter", "Oswald", "Playfair Display", "IBM Plex Mono", sans-serif;pointer-events:none;z-index:2}
+</style>
+<script src="gsap.min.js"></script>
+<script src="rubber.js"></script>
+<script src="gags.js"></script>
+</head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="0.50" data-width="1920" data-height="1080" data-fps="24">
+  <canvas id="stage" width="1920" height="1080" data-start="0" data-duration="0.50" data-track-index="0"></canvas>
+  <div id="words" data-start="0" data-duration="0.50" data-track-index="1" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;z-index:10">
+<div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div><div class="t" data-layout-allow-safe-zone style="display:none;z-index:2"></div>
+  </div>
+</div>
+<script>
+'use strict';
+var W = 1920, H = 1080;
+var CTX = document.getElementById('stage').getContext('2d');
+installTextLayer(CTX, document.getElementById('words'));
+function draw(t) {
+  var g = CTX;
+  beginText();
+  paperBg(g, W, H, t, false);
+  grainOverlay(g, W, H, t, 909, 0.05);
+  vignette(g, W, H, 0.26);
+  headerBug(g, W, t);
+  headline(g, 'DARK HISTORY MYSTERIES · RUBBER-HOSE v2 MODEL SHEET', W / 2, 200, 44, t, -1, P.ink, 'center', '"Oswald", sans-serif');
+  line(g, 80, 235, W - 80, 235, 6, P.ink);
+  line(g, 80, 980, W - 80, 980, 6, P.ink);
+  var names = ['PEASANT', 'HUNTER', 'BEAST', 'ABBOT', 'SURGEON', 'IMP'];
+  var X = [200, 520, 850, 1190, 1500, 1760];
+  for (var i = 0; i < names.length; i++) {
+    contactShadow(g, X[i], 830, 100, 0.28);
+    text(g, names[i], X[i], 930, 30, P.rust, '"IBM Plex Mono", monospace', 'center', 700);
+  }
+  peasant(g, X[0], 820, 0.92, t, {panic: 0.8, lean: -0.12});
+  hunter(g, X[1], 820, 0.92, t, {aim: 0.9, lookX: 0.7});
+  beast(g, X[2], 820, 0.92, t, {crouch: 0.35, walk: true});
+  abbot(g, X[3], 820, 0.92, t, {lookX: -0.2});
+  surgeon(g, X[4], 820, 0.92, t);
+  imp(g, X[5], 820, 0.78, t, {wide: true, cheer: 0.7, lookX: -0.6});
+  // v2 gag primitives demo strip
+  rr(g, 90, 990, 1740, 62, 10, P.cream, 4, P.goldDk);
+  text(g, 'v2: squash/stretch · anticipation · smear · impact · dust · follow-through · parallax · grain',
+       W / 2, 1032, 22, P.ink, '"IBM Plex Mono", monospace', 'center', 700);
+  impactStar(g, 170, 600, 90, 0.02, -0.1);
+  dustPuff(g, 520, 835, 0.02, -0.15, 5, 0.9);
+  powWord(g, 850, 600, 'BOING!', 0.02, -0.1, 72);
+  flushText();
+}
+var clock = {t: 0};
+var tl = gsap.timeline({paused: true});
+tl.to(clock, {t: 0.50, duration: 0.50, ease: 'none', onUpdate: function () { draw(clock.t); }}, 0);
+draw(0.02);
+window.__timelines = {main: tl};
+</script>
+</body></html>

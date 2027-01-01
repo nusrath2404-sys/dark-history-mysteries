@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Beast of Gévaudan — Long Form · Rubber Hose Bloodmotion</title>
+<style>
+html,body{margin:0;background:#161c30;overflow:hidden}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:0;top:0;white-space:pre;line-height:1.05;color:#fbf4e2;font:700 40px "Inter", "Oswald", "Playfair Display", "IBM Plex Mono", sans-serif;pointer-events:none;z-index:2}
+#caption{position:absolute;left:120px;bottom:38px;width:1680px;box-sizing:border-box;padding:16px 30px;background:rgba(16,20,34,0.94);border:4px solid #d9a94f;border-radius:18px;color:#fbf4e2;font:700 38px "Inter", "Oswald", "Playfair Display", "IBM Plex Mono", sans-serif;text-align:center;line-height:1.22;pointer-events:none;z-index:3}
+#caption em{color:#f0cd7e;font-style:normal;text-shadow:0 0 14px rgba(240,205,126,0.35)}
+</style>
+<script src="gsap.min.js"></script>
+<script src="rubber.js"></script>
+<script src="gags.js"></script>
+<script src="data.js"></script>
+</head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="421.08" data-width="1920" data-height="1080" data-fps="24">
+  <canvas id="stage" width="1920" height="1080" data-start="0" data-duration="421.08" data-track-index="0"></canvas>
+  <div id="words" data-start="0" data-duration="421.08" data-track-index="1" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;z-index:10"><div id="caption" style="display:none"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div><div class="t" style="display:none;z-index:2"></div></div>
+  <audio src="final_audio.wav" data-start="0" data-duration="421.08" data-track-index="5" data-volume="1"></audio>
+</div>
+<script>
+'use strict';
+var W = 1920, H = 1080, DUR = FILM.duration, CHS = FILM.chapters, CAPS = FILM.caps;
+var GY = 790;
+
+/* ------------------------------- shared props ------------------------------- */
+function chBadge(g, n, title, dark) {
+  var label = 'CH ' + (n < 10 ? '0' + n : n) + '  ' + title.toUpperCase();
+  rr(g, 1350, 46, 516, 56, 10, dark ? 'rgba(22,28,48,0.92)' : 'rgba(244,236,218,0.94)', 3, P.gold);
+  text(g, label, 1608, 82, 22, dark ? P.goldLt : P.ink, '"IBM Plex Mono", monospace', 'center', 700);
+}
+function progressBar(g, t) {
+  rr(g, 54, 112, 1812, 8, 4, P.ink2, 0);
+  var p = s01(t / DUR);
+  rr(g, 54, 112, 1812 * p, 8, 4, P.gold, 0);
+  for (var i = 0; i < CHS.length; i++) {
+    var x = 54 + 1812 * (CHS[i].a / DUR);
+    ell(g, x, 116, 6, 6, 0, i === chapterIndex(t) ? P.rust : P.cream, 2, P.ink);
+  }
+}
+function snow(g, t, n) {
+  var r = rng(1765);
+  g.save(); g.globalAlpha = 0.55;
+  for (var i = 0; i < (n || 56); i++) {
+    var x = (r() * W + Math.sin(t * 0.7 + i) * 18) % W;
+    var y = (r() * GY + t * (12 + r() * 16)) % GY;
+    ell(g, x, y, 2 + r() * 3, 2 + r() * 3, 0, P.white, 0);
+  }
+  g.restore();
+}
+function inkCross(g, x, y, sc) {
+  g.save(); g.translate(x, y); ctxScale(g, sc, sc);
+  line(g, -34, -34, 34, 34, 11, P.rust);
+  line(g, 34, -34, -34, 34, 11, P.rust);
+  g.restore();
+}
+function ctxScale(g, x, y) { g.scale(x, y); }
+function plaque(g, x, y, w, h, str, size, dark) {
+  rr(g, x, y, w, h, 12, dark ? P.ink2 : P.cream, 5, dark ? P.gold : P.ink);
+  text(g, str, x + w / 2, y + h / 2 + size * 0.34, size, dark ? P.goldLt : P.ink, '"Oswald", sans-serif', 'center', 800);
+}
+function sideTitle(g, str, sub, x, y, dark, size) {
+  var col = dark ? P.cream : P.ink;
+  headline(g, str, x, y, size || 66, g._t, g._t0, col, 'left', '"Oswald", sans-serif');
+  if (sub) {
+    line(g, x, y + 18, x + 420, y + 18, 4, dark ? P.gold : P.rust);
+    text(g, sub, x, y + 62, 26, dark ? P.goldLt : P.rust, '"IBM Plex Mono", monospace', 'left', 700);
+  }
+}
+function card(g, x, y, w, h, title, lines, rot, t) {
+  parchmentCard(g, x, y, w, h, title, lines, t || g._t, rot || 0);
+}
+function spot(g, x, y, r, col) {
+  ell(g, x, y, r * (1 + 0.08 * wob(g._t, 2, x, 1)), r, 0, col, 4, P.ink);
+}
+function wolfSilhouette(g, x, y, sc, t, flip) {
+  g.save(); g.translate(x, y); g.scale(flip ? -sc : sc, sc);
+  qline(g, -60, -100, -110, -130, -130, -170, 20, P.ink2);
+  rr(g, -64, -112, 128, 92, 20, P.ink2, 5, P.ink);
+  line(g, -42, -24, -46, 0, 18, P.ink2);
+  line(g, 42, -24, 46, 0, 18, P.ink2);
+  ell(g, 68, -122, 40, 30, -0.1, P.ink2, 5, P.ink);
+  poly(g, [[50,-142],[58,-180],[78,-146]], P.ink2, 4, P.ink);
+  poly(g, [[52,-112],[118,-118],[112,-92],[50,-94]], P.ink2, 4, P.ink);
+  g.restore();
+}
+function flash(g, x, y, r, p) {
+  if (p <= 0 || p >= 1) return;
+  var a = Math.sin(Math.PI * p);
+  g.save(); g.globalAlpha = a;
+  starburst(g, x, y, r * (0.4 + 0.7 * p), g._t, 14);
+  ell(g, x, y, 30 + 90 * a, 30 + 90 * a, 0, P.white, 0);
+  g.restore();
+}
+function beatWipe(g, t, cut) {
+  var p = seg(t, cut - 0.12, cut + 0.12);
+  if (p <= 0 || p >= 1) return;
+  g.save(); g.fillStyle = P.ink;
+  var x = -260 + p * (W + 520);
+  g.beginPath(); g.moveTo(x - 120, 0); g.lineTo(x + 120, 0);
+  g.lineTo(x - 60, H); g.lineTo(x - 300, H); g.closePath(); g.fill();
+  g.restore();
+}
+function splitPanel(g, left, right, dark) {
+  line(g, W / 2, 150, W / 2, 880, 5, dark ? P.goldDk : P.gold);
+  text(g, left, W / 4, 210, 54, dark ? P.goldLt : P.rust, '"Oswald", sans-serif', 'center', 900);
+  text(g, right, W * 0.75, 210, 54, dark ? P.cream : P.ink, '"Oswald", sans-serif', 'center', 900);
+}
+
+/* ------------------------------- 10 chapters ------------------------------- */
+var BEATS = [
+  [0.00, 0.34, 0.68],
+  [0.00, 0.58],
+  [0.00, 0.20, 0.42, 0.60, 0.80],
+  [0.00, 0.22, 0.44, 0.62, 0.82],
+  [0.00, 0.28, 0.52, 0.78],
+  [0.00, 0.16, 0.32, 0.48, 0.68, 0.84],
+  [0.00, 0.14, 0.32, 0.50, 0.68],
+  [0.00, 0.06, 0.28, 0.48, 0.68, 0.86],
+  [0.00, 0.22, 0.48, 0.70],
+  [0.00, 0.50]
+];
+
+function ch1(g, u, p, k) {
+  paperBg(g, W, H, g._t, true);
+  if (k === 0) {
+    forest(g, W, H, g._t, true, GY);
+    snow(g, g._t, 50);
+    cottage(g, 420, GY + 8, 1.3, true);
+    plaque(g, 1320, 230, 420, 110, '1764', 74, true);
+    text(g, 'SOUTHERN FRANCE', 1530, 400, 32, P.goldLt, '"IBM Plex Mono", monospace', 'center', 700);
+    headline(g, 'SOMETHING NOBODY COULD IDENTIFY', W / 2, 560, 56, g._t, 0.4, P.cream, 'center', '"Oswald", sans-serif');
+  } else if (k === 1) {
+    forest(g, W, H, g._t, true, GY);
+    snow(g, g._t, 40);
+    var e = easeOut(seg(u, 0, 4.5));
+    g.save(); g.globalAlpha = 0.35 + 0.55 * e;
+    beast(g, 1250 - 260 * e, GY + 10, 1.55, g._t, {flip: true, crouch: 0.3 + 0.3 * e});
+    g.restore();
+    peasant(g, 460, GY + 10, 1.18, g._t, {lookX: 0.8});
+    plaque(g, 180, 220, 620, 96, 'IN BROAD DAYLIGHT', 48, true);
+  } else {
+    forest(g, W, H, g._t, true, GY);
+    g.save(); g.globalAlpha = 0.34;
+    beast(g, 1550, GY + 10, 1.5, g._t, {flip: true});
+    g.restore();
+    starburst(g, 960, 370, 280, g._t, 18);
+    headline(g, 'THE BEAST OF GÉVAUDAN', W / 2, 395, 96, g._t, 0.1, P.goldLt, 'center', '"Playfair Display", serif');
+    line(g, 530, 440, 1390, 440, 5, P.gold);
+    headline(g, '1764 – 1767   ·   100+ ATTACKS', W / 2, 520, 44, g._t, 0.35, P.cream, 'center', '"IBM Plex Mono", monospace');
+  }
+}
+function ch2(g, u, p, k) {
+  paperBg(g, W, H, g._t, false);
+  if (k === 0) {
+    headline(g, 'WHAT YOU WILL HEAR', W / 2, 240, 72, g._t, 0.05, P.ink, 'center', '"Oswald", sans-serif');
+    var tabs = ['WHAT WITNESSES SAW', 'WHAT THE KING SENT', 'WHAT HUNTERS KILLED', 'THE THEORIES'];
+    for (var i = 0; i < 4; i++) {
+      var e = easeBack(seg(u, 0.4 + i * 0.75, 1.0 + i * 0.75));
+      g.save(); g.translate(0, (1 - e) * 120); g.globalAlpha = e;
+      rr(g, 180 + i * 400, 360, 360, 350, 14, i % 2 ? P.cream : P.paper, 6, P.ink);
+      rr(g, 180 + i * 400, 360, 360, 70, 12, P.rust, 4, P.ink);
+      text(g, '0' + (i + 1), 360 + i * 400, 410, 42, P.cream, '"Oswald", sans-serif', 'center', 900);
+      text(g, tabs[i], 360 + i * 400, 520, 28, P.ink, '"Inter", sans-serif', 'center', 800);
+      g.restore();
+    }
+    line(g, 180, 790, 1740, 790, 5, P.goldDk);
+    text(g, 'A TRUE STORY · AN UNRESOLVED MYSTERY', W / 2, 835, 32, P.rust, '"IBM Plex Mono", monospace', 'center', 700);
+  } else {
+    forest(g, W, H, g._t, true, GY);
+    g.save(); g.globalAlpha = 0.45;
+    hunter(g, 620, GY + 10, 1.2, g._t, {aim: 0.4});
+    g.restore();
+    headline(g, 'THE STRANGEST PART', W / 2, 290, 70, g._t, 0.1, P.goldLt, 'center', '"Oswald", sans-serif');
+    headline(g, 'IS WHAT HAPPENED AFTER', W / 2, 390, 58, g._t, 0.35, P.cream, 'center', '"Oswald", sans-serif');
+    headline(g, 'THE KING\'S HUNTER SAID IT WAS SOLVED', W / 2, 480, 46, g._t, 0.6, P.cream, 'center', '"Oswald", sans-serif');
+    questionMark(g, 1600, 620, 1.1, 0.18, P.goldLt);
+  }
+}
+function ch3(g, u, p, k) {
+  if (k === 0) {
+    paperBg(g, W, H, g._t, false);
+    mapCard(g, 150, 200, 860, 620, g._t);
+    sideTitle(g, 'GÉVAUDAN', 'SOUTH-CENTRAL FRANCE', 1100, 320, false, 82);
+    card(g, 1100, 430, 660, 360, '1764', ['An old province', 'mostly today\'s Lozère', 'Poor soil · long winters'], 0.01, g._t);
+  } else if (k === 1) {
+    paperBg(g, W, H, g._t, false);
+    village(g, W, H, g._t, false, GY);
+    snow(g, g._t, 70);
+    plaque(g, 140, 220, 700, 96, 'SMALL VILLAGES FAR APART', 42, false);
+    text(g, 'IN WINTER, SNOW CLOSED THE MOUNTAIN PATHS', W / 2, 365, 34, P.ink, '"IBM Plex Mono", monospace', 'center', 700);
+    peasant(g, 520, GY + 10, 1.05, g._t, {});
+  } else if (k === 2) {
+    paperBg(g, W, H, g._t, false);
+    forest(g, W, H, g._t, false, GY);
+    wolfSilhouette(g, 480, GY, 0.95, g._t, false);
+    beast(g, 1420, GY + 10, 0.95, g._t, {flip: true});
+    splitPanel(g, 'A NORMAL WOLF', 'THIS ANIMAL', false);
+    line(g, W / 2, 250, W / 2, GY, 6, P.rust);
+    plaque(g, 170, 650, 620, 84, 'AVOIDS PEOPLE', 42, false);
+    plaque(g, 1140, 650, 620, 84, 'DID NOT', 42, true);
+  } else if (k === 3) {
+    forest(g, W, H, g._t, true, GY);
+    g.save(); g.globalAlpha = 0.55;
+    beast(g, 1500, GY + 10, 1.05, g._t, {flip: true});
+    g.restore();
+    peasant(g, 560, GY + 10, 1.1, g._t, {lookX: 0.8});
+    ell(g, 780, GY - 10, 62, 34, 0, P.paperDk, 5, P.ink);
+    plaque(g, 140, 220, 760, 96, 'EARLY SUMMER 1764 · LANGOGNE', 42, true);
+    text(g, '"LIKE A WOLF, YET NOT A WOLF"', W / 2, 390, 42, P.goldLt, '"Playfair Display", serif', 'center', 700);
+  } else {
+    paperBg(g, W, H, g._t, false);
+    church(g, 340, GY + 10, 1.15, false);
+    card(g, 760, 230, 980, 560, '30 JUNE 1764', ['Jeanne Boulet, 14', 'near Les Hubacs', 'Burial record: killed by', 'the ferocious beast'], 0.01, g._t);
+    text(g, 'SOME HISTORIANS THINK SHE WAS THE FIRST OFFICIALLY RECORDED', W / 2, 845, 28, P.ink2, '"IBM Plex Mono", monospace', 'center', 700);
+  }
+}
+function ch4(g, u, p, k) {
+  if (k === 0) {
+    paperBg(g, W, H, g._t, false);
+    wolfSilhouette(g, 460, GY, 0.95, g._t, false);
+    beast(g, 1380, GY + 10, 1.25, g._t, {flip: true});
+    line(g, 240, 350, 1680, 350, 4, P.goldDk);
+    for (var x = 240; x <= 1680; x += 120) line(g, x, 338, x, 362, 3, P.ink2);
+    splitPanel(g, 'A NORMAL WOLF', 'FAR BIGGER', false);
+    plaque(g, 1120, 600, 560, 84, 'SIZE OF A CALF OR COW', 34, false);
+  } else if (k === 1) {
+    paperBg(g, W, H, g._t, false);
+    beast(g, 640, GY + 10, 1.25, g._t, {flip: false});
+    card(g, 1160, 220, 620, 560, 'WITNESSES SAID', ['Reddish brown', 'or tawny coat', 'Dark stripe on back', 'Longer tail, tufted', 'Powerful jaws and claws'], 0.01, g._t);
+    plaque(g, 150, 220, 760, 92, 'REMARKABLY CONSISTENT', 44, false);
+  } else if (k === 2) {
+    forest(g, W, H, g._t, false, GY);
+    g.save(); g.globalAlpha = 0.8;
+    beast(g, 1300, GY + 10, 1.15, g._t, {flip: true, walk: true});
+    g.restore();
+    peasant(g, 380, GY + 10, 0.95, g._t, {});
+    peasant(g, 620, GY + 10, 0.85, g._t, {ph: 1});
+    plaque(g, 140, 220, 820, 96, 'ATTACKED IN DAYLIGHT', 48, false);
+    text(g, 'DID NOT RUN WHEN PEOPLE SHOUTED', W / 2, 380, 32, P.ink2, '"IBM Plex Mono", monospace', 'center', 700);
+  } else if (k === 3) {
+    paperBg(g, W, H, g._t, false);
+    forest(g, W, H, g._t, false, GY);
+    peasant(g, 620, GY + 10, 1.2, g._t, {coat: P.rust});
+    // spear held forward
+    line(g, 740, GY - 260, 1060, GY - 340, 9, P.woodDk);
+    poly(g, [[1060, GY - 340], [1110, GY - 355], [1065, GY - 320]], P.stone, 4, P.ink);
+    g.save(); g.globalAlpha = 0.5;
+    beast(g, 1520, GY + 10, 1.05, g._t, {flip: true, crouch: 0.4});
+    g.restore();
+    plaque(g, 1140, 220, 640, 96, 'AUGUST 1765', 48, false);
+    rr(g, 1140, 340, 640, 160, 12, P.ink2, 5, P.gold);
+    text(g, 'MARIE-JEANNE VALLET', 1460, 408, 42, P.cream, '"Oswald", sans-serif', 'center', 900);
+    text(g, 'THE MAID OF GÉVAUDAN', 1460, 466, 28, P.goldLt, '"IBM Plex Mono", monospace', 'center', 700);
+  } else {
+    paperBg(g, W, H, g._t, false);
+    wolfSilhouette(g, 600, GY, 1.35, g._t, false);
+    ell(g, 620, GY - 130, 160, 160, 0, 'rgba(251,244,226,0.18)', 10, P.ink);
+    line(g, 740, GY - 250, 880, GY - 380, 14, P.woodDk);
+    card(g, 1080, 240, 700, 480, 'THE SURVIVOR', ['She looked at the', 'dead wolf and said', 'she recognized it', 'by its scars'], 0.01, g._t);
+  }
+}
+function ch5(g, u, p, k) {
+  if (k === 0) {
+    paperBg(g, W, H, g._t, false);
+    mapCard(g, 120, 200, 900, 620, g._t);
+    var r = rng(1766);
+    for (var i = 0; i < 18; i++) {
+      var a = easeOut(seg(u, i * 0.35, i * 0.35 + 0.4));
+      if (a <= 0) continue;
+      g.save(); g.globalAlpha = a;
+      spot(g, 380 + r() * 580, 320 + r() * 400, 8 + r() * 10, P.rust);
+      g.restore();
+    }
+    sideTitle(g, 'THE ATTACKS SPREAD', 'ROUGHLY 90 KM BY 80 KM', 1120, 320, false, 66);
+    card(g, 1120, 440, 660, 330, 'THREE YEARS', ['Across a small country', 'of mountain villages', 'Moving across the map'], 0.01, g._t);
+  } else if (k === 1) {
+    paperBg(g, W, H, g._t, false);
+    card(g, 160, 220, 780, 560, 'THE NUMBERS', ['More than 200 attacks', '60 to 100 killed', 'At least 80 in', 'official records'], 0.01, g._t);
+    card(g, 990, 220, 780, 560, 'STILL ARGUED OVER', ['Some say more than', 'one hundred dead', 'Many attacks were', 'never written down'], -0.01, g._t);
+    text(g, 'MOST VICTIMS WERE WOMEN AND CHILDREN WORKING OUTSIDE', W / 2, 845, 30, P.ink, '"IBM Plex Mono", monospace', 'center', 700);
+  } else if (k === 2) {
+    village(g, W, H, g._t, true, GY);
+    g.save(); g.globalAlpha = 0.85;
+    peasant(g, 420, GY + 10, 0.95, g._t, {});
+    peasant(g, 620, GY + 10, 0.78, g._t, {ph: 1});
+    peasant(g, 790, GY + 10, 0.72, g._t, {ph: 2});
+    g.restore();
+    plaque(g, 1060, 230, 720, 96, 'NO ONE WORKED ALONE', 44, true);
+    text(g, 'MEN ORGANIZED HUNTS · WOMEN AND CHILDREN WALKED IN GROUPS', 1420, 390, 26, P.cream, '"IBM Plex Mono", monospace', 'center', 700);
+    text(g, 'EVERY SHADOW BECAME THE BEAST', 1420, 470, 34, P.goldLt, '"Oswald", sans-serif', 'center', 800);
+    g.save(); g.globalAlpha = 0.28;
+    beast(g, 1720, GY + 8, 0.95, g._t, {flip: true});
+    g.restore();
+  } else {
+    paperBg(g, W, H, g._t, true);
+    church(g, 460, GY + 10, 1.5, true);
+    // stylised Paris skyline
+    rr(g, 1120, 540, 620, 250, 4, P.wall2, 5, P.goldDk);
+    poly(g, [[1360, 540], [1430, 360], [1500, 540]], P.stoneDk, 5, P.goldDk);
+    line(g, 1060, 790, 1780, 790, 7, P.gold);
+    headline(g, 'AND THE STORY REACHED PARIS', W / 2, 270, 68, g._t, 0.1, P.goldLt, 'center', '"Oswald", sans-serif');
+  }
+}
+function ch6(g, u, p, k) {
+  if (k === 0) {
+    paperBg(g, W, H, g._t, false);
+    king(g, 620, GY + 10, 1.45, g._t);
+    medal(g, 1460, 480, 1.7, g._t);
+    sideTitle(g, 'KING LOUIS XV', 'AN INSULT TO THE CROWN', 1060, 300, false, 72);
+    plaque(g, 1080, 620, 720, 96, 'THE CROWN TAKES NOTICE', 40, false);
+  } else if (k === 1) {
+    paperBg(g, W, H, g._t, false);
+    card(g, 180, 260, 720, 480, 'SOLDIERS & HUNTERS', ['Sent first', 'They failed'], 0.01, g._t);
+    inkCross(g, 900, 480, 1.2);
+    card(g, 1030, 260, 720, 480, 'D\'ENNEVAL', ['Father and son', 'professional wolf hunters', 'They failed too'], -0.01, g._t);
+    text(g, 'BOTH ATTEMPTS FAILED', W / 2, 820, 38, P.rust, '"Oswald", sans-serif', 'center', 900);
+  } else if (k === 2) {
+    forest(g, W, H, g._t, false, GY);
+    hunter(g, 620, GY + 10, 1.35, g._t, {aim: 0.2});
+    var r = rng(65);
+    for (var i = 0; i < 6; i++) {
+      ell(g, 980 + i * 120 + wob(g._t, 1.6, i, 5), GY - 24, 34, 20, 0, P.ink2, 4, P.ink);
+      ell(g, 1004 + i * 120 + wob(g._t, 1.6, i, 5), GY - 44, 18, 16, 0, P.ink2, 4, P.ink);
+    }
+    plaque(g, 140, 220, 820, 96, 'JUNE 1765 · FRANÇOIS ANTOINE', 42, false);
+    text(g, 'THE KING\'S OWN GUN-BEARER · ROYAL HUNT', 550, 380, 28, P.ink2, '"IBM Plex Mono", monospace', 'center', 700);
+  } else if (k === 3) {
+    forest(g, W, H, g._t, true, GY);
+    church(g, 320, GY + 10, 1.1, true);
+    hunter(g, 700, GY + 10, 1.3, g._t, {aim: easeOut(seg(u, 0, 2.2))});
+    beast(g, 1440, GY + 10, 1.35, g._t, {flip: true, crouch: 0.3});
+    flash(g, 1180, GY - 240, 240, seg(u, 2.4, 3.3));
+    plaque(g, 120, 220, 860, 96, '20 SEPTEMBER 1765 · ABBEY OF CHAZES', 38, true);
+    text(g, 'A HUGE GREY WOLF WAS CORNERED', W / 2, 380, 34, P.cream, '"Oswald", sans-serif', 'center', 800);
+  } else if (k === 4) {
+    paperBg(g, W, H, g._t, false);
+    wolfSilhouette(g, 560, GY, 1.55, g._t, false);
+    line(g, 220, 340, 900, 340, 4, P.goldDk);
+    card(g, 1040, 230, 740, 520, 'THE ANIMAL', ['About 1.7 metres long', 'Sixty kilograms', 'Far taller than', 'a normal wolf'], 0.01, g._t);
+    text(g, 'SURVIVORS, INCLUDING MARIE-JEANNE VALLET, IDENTIFIED IT AS THE BEAST', W / 2, 840, 26, P.ink, '"IBM Plex Mono", monospace', 'center', 700);
+  } else {
+    splitPanel(g, 'CELEBRATED AT COURT', 'THE ATTACKS CONTINUED', false);
+    medal(g, 480, 540, 1.8, g._t);
+    card(g, 150, 650, 660, 180, 'POEMS · DISPLAY', ['Stuffed and shown at court'], 0, g._t);
+    forest(g, W, H, g._t, false, GY);
+    g.save(); g.globalAlpha = 0.55;
+    beast(g, 1460, GY + 10, 1.25, g._t, {flip: true});
+    g.restore();
+    headline(g, 'IT WAS NOT OVER', 1440, 400, 66, g._t, 0.4, P.rust, 'center', '"Oswald", sans-serif');
+  }
+}
+function ch7(g, u, p, k) {
+  if (k === 0) {
+    paperBg(g, W, H, g._t, false);
+    church(g, 420, GY + 10, 1.3, false);
+    card(g, 880, 240, 820, 500, '17 JUNE 1767', ['Jeanne Bastide', 'was killed', 'Almost two years', 'after Chazes'], 0.01, g._t);
+    line(g, 880, 820, 1700, 820, 4, P.rust);
+  } else if (k === 1) {
+    forest(g, W, H, g._t, true, GY);
+    hunter(g, 480, GY + 10, 1.1, g._t, {lookX: 0.7});
+    hunter(g, 760, GY + 10, 0.95, g._t, {lookX: 0.7, ph: 1});
+    hunter(g, 1020, GY + 10, 0.9, g._t, {lookX: 0.7, ph: 2});
+    plaque(g, 1180, 220, 620, 96, 'MONT MOUCHET', 48, true);
+    text(g, 'THE MARQUIS D\'APCHER · JEAN CHASTEL', 1490, 385, 26, P.goldLt, '"IBM Plex Mono", monospace', 'center', 700);
+    g.save(); g.globalAlpha = 0.30;
+    beast(g, 1700, GY + 8, 0.95, g._t, {flip: true});
+    g.restore();
+  } else if (k === 2) {
+    forest(g, W, H, g._t, true, GY);
+    hunter(g, 620, GY + 10, 1.35, g._t, {aim: easeOut(seg(u, 0, 2.0))});
+    beast(g, 1420, GY + 10, 1.3, g._t, {flip: true, crouch: 0.35});
+    flash(g, 1140, GY - 250, 260, seg(u, 2.1, 3.0));
+    plaque(g, 140, 220, 780, 96, '19 JUNE 1767 · THE LAST SHOT', 42, true);
+    text(g, 'A LARGE WOLF-LIKE ANIMAL', W / 2, 380, 36, P.cream, '"Oswald", sans-serif', 'center', 800);
+  } else if (k === 3) {
+    paperBg(g, W, H, g._t, false);
+    surgeon(g, 360, GY + 10, 1.3, g._t);
+    card(g, 760, 220, 980, 560, 'SURGEON BOULANGER', ['Examination written', 'down by a royal notary:', 'Consistent with a large wolf,', 'or possibly a wolf-dog', 'Remains already incomplete'], 0.01, g._t);
+    plaque(g, 800, 810, 900, 72, 'THIS TIME, THE ATTACKS STOPPED', 34, false);
+  } else {
+    splitPanel(g, 'THE LEGEND', 'THE EVIDENCE', false);
+    abbot(g, 460, GY + 10, 1.05, g._t);
+    medal(g, 820, 460, 1.15, g._t);
+    mythStamp(g, 470, 300, 0.9, 'SILVER BULLETS', g._t);
+    card(g, 1080, 290, 720, 480, '18TH-CENTURY RECORDS', ['No evidence of prayer', 'or melted medals', 'Written down later', 'by a local abbot', 'and a 20th-century writer'], -0.01, g._t);
+    line(g, 160, 830, 1760, 830, 5, P.ink);
+    text(g, 'THE SILVER BULLET IS A LEGEND. THE BEAST IS NOT.', W / 2, 855, 36, P.rust, '"Oswald", sans-serif', 'center', 900);
+  }
+}
+function ch8(g, u, p, k) {
+  paperBg(g, W, H, g._t, false);
+  if (k === 0) {
+    headline(g, 'SO WHAT WAS IT?', W / 2, 270, 82, g._t, 0.05, P.ink, 'center', '"Oswald", sans-serif');
+    for (var i = 0; i < 4; i++) {
+      rr(g, 140 + i * 420, 390, 380, 360, 14, P.cream, 6, P.ink);
+      text(g, '0' + (i + 1), 330 + i * 420, 490, 72, P.rust, '"Playfair Display", serif', 'center', 900);
+    }
+    text(g, 'FOUR MAIN THEORIES', W / 2, 830, 38, P.ink2, '"IBM Plex Mono", monospace', 'center', 700);
+  } else if (k === 1) {
+    beast(g, 620, GY + 10, 1.25, g._t, {flip: false});
+    card(g, 1120, 230, 680, 540, 'THEORY 01', ['A giant wolf', 'or a wolf-dog hybrid', 'Wolves were common', 'Fits Boulanger\'s', 'examination'], 0.01, g._t);
+    plaque(g, 160, 230, 640, 90, 'GIANT WOLF · WOLF-DOG', 40, false);
+  } else if (k === 2) {
+    mapCard(g, 120, 210, 860, 590, g._t);
+    beast(g, 1120, GY, 0.72, g._t, {flip: false});
+    beast(g, 1420, GY, 0.72, g._t + 0.3, {flip: true});
+    beast(g, 1700, GY, 0.72, g._t + 0.6, {flip: true});
+    plaque(g, 1050, 230, 720, 90, 'THEORY 02 · MORE THAN ONE', 36, false);
+    text(g, 'EXPLAINS WHY ATTACKS CONTINUED', 1410, 380, 28, P.rust, '"IBM Plex Mono", monospace', 'center', 700);
+  } else if (k === 3) {
+    wolfSilhouette(g, 520, GY, 1.1, g._t, false);
+    // stylised striped big-cat silhouette suggestion
+    ell(g, 1320, GY - 120, 110, 72, -0.1, P.ink2, 6, P.ink);
+    ell(g, 1440, GY - 140, 50, 44, 0, P.ink2, 6, P.ink);
+    qline(g, 1210, GY - 140, 1140, GY - 200, 1120, GY - 260, 22, P.ink2);
+    for (var i = 0; i < 4; i++) line(g, 1260 + i * 36, GY - 180, 1275 + i * 36, GY - 65, 8, P.goldDk);
+    questionMark(g, 1620, 460, 0.95, 0.12, P.rust);
+    card(g, 1130, 500, 660, 300, 'THEORY 03', ['Hyena · lion · escaped', 'No solid record'], 0.01, g._t);
+  } else if (k === 4) {
+    peasant(g, 560, GY + 10, 1.25, g._t, {});
+    line(g, 690, GY - 180, 990, GY - 60, 5, P.rust);
+    wolfSilhouette(g, 1260, GY, 1.0, g._t, false);
+    card(g, 1050, 230, 720, 420, 'THEORY 04', ['A human involved?', 'Training an animal', 'or staging attacks', 'Most historians', 'do not accept this'], -0.01, g._t);
+    inkCross(g, 1410, 690, 1.1);
+  } else {
+    headline(g, 'MOST RESEARCHERS LEAN TOWARD', W / 2, 260, 54, g._t, 0.05, P.ink, 'center', '"Oswald", sans-serif');
+    headline(g, 'A LARGE CANID', W / 2, 350, 84, g._t, 0.25, P.rust, 'center', '"Playfair Display", serif');
+    beast(g, 520, GY + 10, 0.9, g._t, {flip: false});
+    card(g, 1000, 460, 780, 340, 'WHY IT STILL MATTERS', ['Priests, mayors and officials', 'wrote down what they saw', 'No body survives today', 'for modern DNA testing'], 0.01, g._t);
+  }
+}
+function ch9(g, u, p, k) {
+  if (k === 0) {
+    paperBg(g, W, H, g._t, false);
+    headline(g, 'WHAT WE ACTUALLY KNOW', W / 2, 240, 72, g._t, 0.05, P.ink, 'center', '"Oswald", sans-serif');
+    line(g, 220, 560, 1700, 560, 8, P.ink);
+    var marks = [[300, 'JUNE 1764', 'Attacks begin'], [760, '1765', 'Royal hunter'], [1220, '1767', 'Last shot'], [1640, '3 YEARS', 'Still unexplained']];
+    for (var i = 0; i < 4; i++) {
+      var e = easeOut(seg(u, i * 0.6, i * 0.6 + 0.45));
+      ell(g, marks[i][0], 560, 18 * e, 18 * e, 0, P.rust, 5, P.ink);
+      text(g, marks[i][1], marks[i][0], 500, 28, P.rust, '"IBM Plex Mono", monospace', 'center', 700);
+      text(g, marks[i][2], marks[i][0], 625, 28, P.ink2, '"Inter", sans-serif', 'center', 700);
+    }
+    text(g, 'BETWEEN JUNE 1764 AND JUNE 1767', W / 2, 780, 34, P.ink, '"IBM Plex Mono", monospace', 'center', 700);
+  } else if (k === 1) {
+    paperBg(g, W, H, g._t, false);
+    card(g, 160, 220, 760, 560, 'THE FACTS', ['A real animal,', 'or several animals,', 'attacked people', 'Dozens died ·', 'possibly more than 100', 'The Crown spent', 'enormous money'], 0.01, g._t);
+    card(g, 1000, 220, 760, 560, 'WHAT STOPPED IT', ['A local hunter', 'shot a large', 'wolf-like animal', 'in 1767'], -0.01, g._t);
+  } else if (k === 2) {
+    paperBg(g, W, H, g._t, false);
+    splitPanel(g, 'WITNESS MEMORY', 'LEGEND', false);
+    card(g, 150, 290, 700, 480, 'FROM RECORDS', ['Attacks for three years', 'Crown hunts', 'Surgeon\'s report', 'Incomplete remains'], 0.01, g._t);
+    card(g, 1070, 290, 700, 480, 'FROM LATER TELLINGS', ['The size', 'The stripes', 'The big tail', 'Silver bullets', 'Supernatural monster'], -0.01, g._t);
+  } else {
+    forest(g, W, H, g._t, true, GY);
+    g.save(); g.globalAlpha = 0.72;
+    beast(g, 1340, GY + 10, 1.35, g._t, {flip: true});
+    g.restore();
+    headline(g, 'A REAL, PHYSICAL THING', 740, 330, 64, g._t, 0.05, P.goldLt, 'center', '"Oswald", sans-serif');
+    headline(g, 'HUNTED PEOPLE FOR THREE YEARS', 740, 420, 46, g._t, 0.25, P.cream, 'center', '"Oswald", sans-serif');
+    headline(g, 'WE STILL CANNOT SAY EXACTLY WHAT IT WAS', W / 2, 540, 42, g._t, 0.5, P.cream, 'center', '"Playfair Display", serif');
+    text(g, 'FOR MORE THAN TWO CENTURIES: PLAYS · NOVELS · FILMS', W / 2, 620, 26, P.goldLt, '"IBM Plex Mono", monospace', 'center', 700);
+  }
+}
+function ch10(g, u, p, k) {
+  paperBg(g, W, H, g._t, false);
+  if (k === 0) {
+    headline(g, 'IF YOU HAD TO BET...', W / 2, 240, 70, g._t, 0.05, P.ink, 'center', '"Oswald", sans-serif');
+    var opts = ['WOLF', 'PACK', 'STRANGER'];
+    for (var i = 0; i < 3; i++) {
+      rr(g, 180 + i * 540, 340, 480, 200, 16, P.cream, 7, P.ink);
+      text(g, opts[i], 420 + i * 540, 470, 62, i === 2 ? P.rust : P.ink, '"Playfair Display", serif', 'center', 900);
+    }
+    plaque(g, 400, 620, 1120, 96, 'COMMENT WOLF OR STRANGER AND TELL ME WHY', 38, true);
+  } else {
+    forest(g, W, H, g._t, true, GY);
+    headline(g, 'NEXT TIME', W / 2, 270, 62, g._t, 0.05, P.goldLt, 'center', '"Oswald", sans-serif');
+    headline(g, 'ANOTHER OFFICIAL STORY', W / 2, 370, 56, g._t, 0.25, P.cream, 'center', '"Oswald", sans-serif');
+    headline(g, 'AND THE EVIDENCE DO NOT MATCH', W / 2, 450, 56, g._t, 0.45, P.cream, 'center', '"Oswald", sans-serif');
+    rr(g, 610, 560, 700, 96, 12, P.ink2, 5, P.gold);
+    text(g, '@DARK HISTORY MYSTERIES · SUBSCRIBE', 960, 620, 30, P.goldLt, '"IBM Plex Mono", monospace', 'center', 700);
+    g.save(); g.globalAlpha = 0.30 * easeIn(seg(u, 4.4, 5.4));
+    g.fillStyle = P.ink2; g.fillRect(0, 0, W, H);
+    g.restore();
+  }
+}
+var SCENES = [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10];
+
+/* ------------------------------- clock / frame ------------------------------- */
+var STAGE_CTX = document.getElementById('stage').getContext('2d');
+installTextLayer(STAGE_CTX, document.getElementById('words'));
+
+function chapterIndex(t) {
+  var k = 0;
+  for (var i = 0; i < CHS.length; i++) if (t >= CHS[i].a) k = i;
+  return k;
+}
+function frame(t) {
+  var g = STAGE_CTX;
+  g._t = t;
+  g._t0 = t;
+  beginText();
+  var idx = chapterIndex(t), ch = CHS[idx];
+  var u = Math.max(0, t - ch.a), p = clamp(u / (ch.b - ch.a), 0, 1);
+  var bs = BEATS[idx], k = 0;
+  for (var i = 0; i < bs.length; i++) if (p >= bs[i]) k = i;
+  SCENES[idx](g, u, p, k);
+  if (k > 0) beatWipe(g, t, ch.a + bs[k] * (ch.b - ch.a));
+  if (idx > 0) beatWipe(g, t, ch.a);
+  grainOverlay(g, W, H, t, 909, 0.05);
+  vignette(g, W, H, idx === 1 || idx === 2 || idx === 3 || idx === 4 || idx === 7 || idx === 8 || idx === 9 ? 0.22 : 0.36);
+  filmBorders(g, W, H, t);
+  headerBug(g, W, t);
+  chBadge(g, ch.n, ch.title, idx === 0 || idx === 1 || idx === 5 || idx === 6 || idx === 9);
+  progressBar(g, t);
+  var cap = '', em = [];
+  for (var j = 0; j < CAPS.length; j++) {
+    if (t >= CAPS[j].a && t < CAPS[j].b) { cap = CAPS[j].t; em = CAPS[j].em || []; break; }
+  }
+  captionBarV2(g, W, H, cap, 38, em);
+  flushText();
+}
+var clock = {t: 0};
+var tl = gsap.timeline({paused: true});
+tl.to(clock, {t: DUR, duration: DUR, ease: 'none', onUpdate: function () { frame(clock.t); }}, 0);
+frame(0);
+window.__timelines = {main: tl};
+</script>
+</body></html>
